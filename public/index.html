@@ -3,7 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101D2C">
+  <meta name="theme-color" content="#536B50">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VESTA Restaurante">
+  <meta property="og:title" content="VESTA Restaurante | El placer de ser">
+  <meta property="og:description" content="Gastronomía, naturaleza y experiencias. Descubre VESTA y disfruta el placer de ser.">
+  <meta property="og:image" content="https://aurensistem.github.io/VESTA-RESTAURANTE/assets/vesta-logo.jpg">
+  <meta property="og:image:alt" content="VESTA Restaurante — El placer de ser">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VESTA Restaurante | El placer de ser">
+  <meta name="twitter:description" content="Gastronomía, naturaleza y experiencias. Descubre VESTA y disfruta el placer de ser.">
+  <meta name="twitter:image" content="https://aurensistem.github.io/VESTA-RESTAURANTE/assets/vesta-logo.jpg">
   <meta name="description" content="Pide a domicilio en VESTA Restaurante. Elige tus favoritos y confirma tu pedido directamente por WhatsApp.">
   <title>VESTA Restaurante — El placer de ser</title>
   <link rel="icon" href="assets/vesta-isotipo.jpg" type="image/jpeg">
@@ -18,13 +28,13 @@
     <a class="brand" href="#inicio" aria-label="VESTA, inicio"><img src="assets/vesta-logo.jpg" alt="VESTA · El placer de ser · Restaurante"></a>
     <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
     <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
-      <a href="#menu">Menú</a><a href="#nosotros">Nuestra esencia</a><a href="#contacto">Contacto</a>
-      <button class="cart-trigger" id="cart-trigger" type="button">Tu pedido <span id="cart-count">0</span></button>
+      <a href="#menu">Menú</a><button class="cart-trigger" id="cart-trigger" type="button" aria-label="Abrir carrito de compras"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L21 8H7"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="cart-label">Carrito</span><span class="cart-count" id="cart-count">0</span></button><a href="#nosotros">Nuestra esencia</a><a href="#contacto">Contacto</a>
     </nav>
   </header>
   <main>
     <section class="hero" id="inicio">
       <div class="hero-shade"></div>
+      <svg class="botanical-sprig sprig-hero" viewBox="0 0 180 230" aria-hidden="true"><path class="sprig-stem" d="M18 210C55 160 95 108 151 18"/><path class="sprig-leaf" d="M54 157C16 154 8 127 12 106c29 1 49 17 42 51Z"/><path class="sprig-leaf" d="M67 139c-5-34 15-55 42-61 7 30-8 52-42 61Z"/><path class="sprig-leaf" d="M91 99C58 85 57 57 69 35c27 12 37 35 22 64Z"/><path class="sprig-leaf" d="M111 72c-1-31 20-49 46-51 3 28-13 47-46 51Z"/><path class="sprig-leaf" d="M37 181c-28-2-39-23-35-44 25 2 41 17 35 44Z"/></svg>
       <div class="hero-content">
         <span class="eyebrow" id="hero-eyebrow">VESTA · RESTAURANTE</span>
         <h1 id="hero-title">El placer<br><em>de ser.</em></h1>
@@ -35,15 +45,16 @@
     </section>
     <section class="intro-band"><p>Una mesa abierta a <span>los buenos momentos.</span></p><span class="leaf-mark">✳</span></section>
     <section class="section menu-section" id="menu">
+      <svg class="botanical-sprig sprig-menu" viewBox="0 0 180 230" aria-hidden="true"><path class="sprig-stem" d="M18 210C55 160 95 108 151 18"/><path class="sprig-leaf" d="M54 157C16 154 8 127 12 106c29 1 49 17 42 51Z"/><path class="sprig-leaf" d="M67 139c-5-34 15-55 42-61 7 30-8 52-42 61Z"/><path class="sprig-leaf" d="M91 99C58 85 57 57 69 35c27 12 37 35 22 64Z"/><path class="sprig-leaf" d="M111 72c-1-31 20-49 46-51 3 28-13 47-46 51Z"/><path class="sprig-leaf" d="M37 181c-28-2-39-23-35-44 25 2 41 17 35 44Z"/></svg>
       <div class="section-heading"><div><span class="eyebrow">HECHO PARA DISFRUTAR</span><h2>Nuestro menú</h2></div><p>Encuentra algo para compartir,<br>o para disfrutar a tu manera.</p></div>
       <p class="menu-note" id="menu-note">Los valores de referencia se confirman por WhatsApp junto con el costo del domicilio.</p>
       <div class="category-list" id="category-list" role="tablist" aria-label="Categorías del menú"></div>
       <div id="product-grid" class="product-grid"></div>
       <div class="empty-menu" id="empty-menu" hidden><span class="empty-symbol">✳</span><h3>Estamos preparando el menú</h3><p>Muy pronto podrás descubrir aquí los sabores de VESTA. Escríbenos para consultar disponibilidad.</p><a id="menu-whatsapp" class="text-link" href="#contacto">Conoce más <span>→</span></a></div>
     </section>
-    <section class="experience-band"><div class="experience-orb"><span>V</span></div><div><span class="eyebrow">EL PLACER DE SER</span><p>Tomarse el tiempo.<br>Sentirse en casa.<br><em>Disfrutar cada bocado.</em></p></div></section>
+    <section class="experience-band"><svg class="botanical-sprig sprig-experience" viewBox="0 0 180 230" aria-hidden="true"><path class="sprig-stem" d="M18 210C55 160 95 108 151 18"/><path class="sprig-leaf" d="M54 157C16 154 8 127 12 106c29 1 49 17 42 51Z"/><path class="sprig-leaf" d="M67 139c-5-34 15-55 42-61 7 30-8 52-42 61Z"/><path class="sprig-leaf" d="M91 99C58 85 57 57 69 35c27 12 37 35 22 64Z"/><path class="sprig-leaf" d="M111 72c-1-31 20-49 46-51 3 28-13 47-46 51Z"/></svg><div class="experience-orb"><span>V</span></div><div><span class="eyebrow">EL PLACER DE SER</span><p>Tomarse el tiempo.<br>Sentirse en casa.<br><em>Disfrutar cada bocado.</em></p></div></section>
     <section class="section about-section" id="nosotros"><div class="about-art"><img class="brand-emblem" src="assets/vesta-emblem.jpg" alt="Emblema oficial de VESTA Restaurante"><span class="art-caption">BOTÁNICA · SABOR · ENCUENTRO</span></div><div class="about-copy"><span class="eyebrow" id="about-eyebrow">NUESTRA ESENCIA</span><h2 id="about-title">Gastronomía,<br>naturaleza y<br><em>experiencias.</em></h2><p id="about-body">VESTA nace para disfrutar los buenos momentos alrededor de la mesa. Una marca cálida, contemporánea y conectada con la naturaleza.</p><a href="#contacto" class="text-link">Hablemos <span>→</span></a></div></section>
-    <section class="contact-section" id="contacto"><div class="contact-copy"><span class="eyebrow" id="contact-eyebrow">ESTAMOS PARA TI</span><h2 id="contact-title">Hagamos espacio<br>para algo rico.</h2><p id="contact-body">Escríbenos para consultar horarios, cobertura y disponibilidad.</p><a class="button button-light" id="contact-whatsapp" href="#" target="_blank" rel="noreferrer">Pedir por WhatsApp <span>↗</span></a></div><div class="contact-details"><div><span>HORARIOS</span><p id="hours-value">Consulta por WhatsApp</p></div><div><span>ZONA DE DOMICILIO</span><p id="zones-value">Consulta cobertura</p></div><div><span>COSTO DEL DOMICILIO</span><p id="delivery-fee-value">Confirma por WhatsApp según ubicación</p></div><div id="address-block" hidden><span>VISÍTANOS</span><p id="address-value"></p></div><div><span>SÍGUENOS</span><p><a id="instagram-link" href="#" target="_blank" rel="noreferrer">Instagram ↗</a></p></div></div></section>
+    <section class="contact-section" id="contacto"><svg class="botanical-sprig sprig-contact" viewBox="0 0 180 230" aria-hidden="true"><path class="sprig-stem" d="M18 210C55 160 95 108 151 18"/><path class="sprig-leaf" d="M54 157C16 154 8 127 12 106c29 1 49 17 42 51Z"/><path class="sprig-leaf" d="M67 139c-5-34 15-55 42-61 7 30-8 52-42 61Z"/><path class="sprig-leaf" d="M91 99C58 85 57 57 69 35c27 12 37 35 22 64Z"/><path class="sprig-leaf" d="M111 72c-1-31 20-49 46-51 3 28-13 47-46 51Z"/></svg><div class="contact-copy"><span class="eyebrow" id="contact-eyebrow">ESTAMOS PARA TI</span><h2 id="contact-title">Hagamos espacio<br>para algo rico.</h2><p id="contact-body">Escríbenos para consultar horarios, cobertura y disponibilidad.</p><a class="button button-light" id="contact-whatsapp" href="#" target="_blank" rel="noreferrer">Pedir por WhatsApp <span>↗</span></a></div><div class="contact-details"><div><span>HORARIOS</span><p id="hours-value">Consulta por WhatsApp</p></div><div><span>ZONA DE DOMICILIO</span><p id="zones-value">Consulta cobertura</p></div><div><span>COSTO DEL DOMICILIO</span><p id="delivery-fee-value">Confirma por WhatsApp según ubicación</p></div><div id="address-block" hidden><span>VISÍTANOS</span><p id="address-value"></p></div><div><span>SÍGUENOS</span><p><a id="instagram-link" href="#" target="_blank" rel="noreferrer">Instagram ↗</a></p></div></div></section>
   </main>
   <footer class="site-footer"><a href="#inicio" aria-label="Volver al inicio"><img src="assets/vesta-isotipo.jpg" alt="VESTA"></a><span>VESTA · EL PLACER DE SER · RESTAURANTE</span><a class="footer-admin" href="https://app.pagescms.org/AURENSISTEM/VESTA-RESTAURANTE" target="_blank" rel="noreferrer">Administrar menú ↗</a></footer>
   <div class="overlay" id="overlay" hidden></div>
