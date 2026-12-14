@@ -95,7 +95,12 @@ function addConfiguredPizza(event) {
   const existing=cart.find(x=>x.key===key);
   if(existing) existing.quantity=Math.min(30,existing.quantity+1);
   else cart.push({productId:product.id,key,quantity:1,sizeCm:Number(size),unitPrice:price,removedIngredients:removed,note});
-  persistCart(); $('#product-modal').close(); toast(`${product.name} agregado a tu pedido`); editingProduct=null;
+  // Cerrar primero el personalizador para que el diálogo no quede abierto si el render del carrito tarda o falla.
+  const modal = $('#product-modal');
+  if (modal?.open) modal.close();
+  editingProduct=null;
+  persistCart();
+  toast(`${product.name} agregado a tu pedido`);
 }
 function renderCart() {
   const lines = $('#cart-lines');
@@ -106,7 +111,7 @@ function renderCart() {
   $('#cart-subtotal').textContent = money(subtotal);
   const fee = store.settings?.deliveryFeeCop;
   $('#delivery-note').textContent = fee == null ? (store.settings?.deliveryFeeNote || 'El valor del domicilio se confirma al hacer el pedido.') : `Domicilio: ${money(fee)}.`;
-  lines.innerHTML = resolved.length ? resolved.map(({ line, product },i) => { const unit=Number(line.unitPrice)||product.priceCop; const details=[line.sizeCm?`${line.sizeCm} cm`: '',...(line.removedIngredients||[]).map(x=>`Sin ${x}`),line.note].filter(Boolean).join(' · '); return `<article class="cart-line"><div><h3>${esc(product.name)}</h3><small>${details?esc(details)+' · ':''}${money(unit)} c/u</small><div class="quantity-control"><button data-qty="-1" data-index="${i}" aria-label="Quitar uno">−</button><span>${line.quantity}</span><button data-qty="1" data-index="${i}" aria-label="Agregar uno">+</button><button class="remove-line" data-remove-index="${i}">Quitar</button></div></div><span class="cart-line-price">${money(unit * line.quantity)}</span></article>`; }).join('') : '<p class="cart-empty">Tu pedido está vacío.<br>Encuentra algo rico en el menú.</p>';
+  lines.innerHTML = resolved.length ? resolved.map(({ line, product },i) => { const unit=Number(line.unitPrice)||product.priceCop; const details=[line.sizeCm?`${line.sizeCm} cm`: '',...(line.removedIngredients||[]).map(x=>`Sin ${x}`),line.note].filter(Boolean).join(' · '); return `<article class="cart-line"><div><h3>${esc(product.name)}</h3><small>${details?esc(details)+' · ':''}${money(unit)} c/u</small><div class="quantity-control"><button data-qty="-1" data-index="${i}" aria-label="Quitar uno">−</button><span>${line.quantity}</span><button data-qty="1" data-index="${i}" aria-label="Agregar uno">+</button><button class="remove-line" data-remove-index="${i}" aria-label="Eliminar ${esc(product.name)} del pedido" title="Eliminar producto">🗑️</button></div></div><span class="cart-line-price">${money(unit * line.quantity)}</span></article>`; }).join('') : '<p class="cart-empty">Tu pedido está vacío.<br>Encuentra algo rico en el menú.</p>';
   $$('[data-qty]', lines).forEach(btn => btn.addEventListener('click', () => { const line = cart[Number(btn.dataset.index)]; if (!line) return; line.quantity += Number(btn.dataset.qty); if (line.quantity < 1) cart = cart.filter(x => x !== line); persistCart(); }));
   $('[data-remove-index]', lines).forEach(btn => btn.addEventListener('click', () => { cart.splice(Number(btn.dataset.removeIndex),1); persistCart(); }));
   $('#checkout-open').disabled = !cart.length; $('#checkout-open').style.opacity = cart.length ? '1' : '.55';
