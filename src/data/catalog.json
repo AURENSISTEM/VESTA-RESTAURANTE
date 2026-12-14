@@ -181,6 +181,111 @@
       ],
       "featured": true,
       "published": true
+    },
+    {
+      "id": "pizza-brasa",
+      "slug": "brasa-botanica",
+      "category": "autor",
+      "name": "Brasa botánica",
+      "description": "Notas ahumadas, vegetales de temporada y aceite aromático.",
+      "ingredients": "Base de tomate ahumado, mozzarella, vegetales de temporada y aceite de romero.",
+      "image": "https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1200&q=85",
+      "imageAlt": "Pizza de autor con vegetales y hierbas",
+      "variants": [
+        {
+          "id": "personal",
+          "name": "Personal · ejemplo",
+          "price": 28000
+        },
+        {
+          "id": "mediana",
+          "name": "Mediana · ejemplo",
+          "price": 38000
+        },
+        {
+          "id": "familiar",
+          "name": "Familiar · ejemplo",
+          "price": 50000
+        }
+      ],
+      "featured": false,
+      "published": true
+    },
+    {
+      "id": "bebida-limonada",
+      "slug": "limonada-botanica",
+      "category": "bebidas",
+      "name": "Limonada botánica",
+      "description": "Cítricos y hierbas frescas en una bebida de ejemplo.",
+      "ingredients": "Limón, hierbas aromáticas, agua y endulzante por definir.",
+      "image": "https://images.unsplash.com/photo-1513558161293-cdaf765edfd7?auto=format&fit=crop&w=1200&q=85",
+      "imageAlt": "Limonada con hielo y hierbas frescas",
+      "variants": [
+        {
+          "id": "vaso",
+          "name": "Vaso · ejemplo",
+          "price": 9000
+        }
+      ],
+      "featured": false,
+      "published": true
+    },
+    {
+      "id": "bebida-frutos",
+      "slug": "soda-frutos-rojos",
+      "category": "bebidas",
+      "name": "Soda de frutos rojos",
+      "description": "Burbujas, frutos rojos y un toque botánico.",
+      "ingredients": "Agua carbonatada, frutos rojos y hierbas frescas.",
+      "image": "https://images.unsplash.com/photo-1513558161293-cdaf765edfd7?auto=format&fit=crop&w=1200&q=85",
+      "imageAlt": "Bebida de frutos rojos con hielo y hierbas",
+      "variants": [
+        {
+          "id": "vaso",
+          "name": "Vaso · ejemplo",
+          "price": 10000
+        }
+      ],
+      "featured": false,
+      "published": true
+    },
+    {
+      "id": "adicion-queso",
+      "slug": "queso-adicional",
+      "category": "adiciones",
+      "name": "Queso adicional",
+      "description": "Una porción extra para personalizar tu pizza.",
+      "ingredients": "Mezcla de quesos por definir.",
+      "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=85",
+      "imageAlt": "Ingredientes para adicionar a una pizza",
+      "variants": [
+        {
+          "id": "porcion",
+          "name": "Porción · ejemplo",
+          "price": 6000
+        }
+      ],
+      "featured": false,
+      "published": true
+    },
+    {
+      "id": "adicion-champinones",
+      "slug": "champinones-asados",
+      "category": "adiciones",
+      "name": "Champiñones asados",
+      "description": "Porción de champiñones asados con hierbas.",
+      "ingredients": "Champiñones, aceite de oliva y hierbas.",
+      "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=85",
+      "imageAlt": "Champiñones y hierbas",
+      "variants": [
+        {
+          "id": "porcion",
+          "name": "Porción · ejemplo",
+          "price": 7000
+        }
+      ],
+      "featured": false,
+      "published": true
     }
   ]
 }
