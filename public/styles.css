@@ -19,3 +19,41 @@
 @media(max-width:800px){.hero{background-position:57% center}.site-header .brand img{max-width:178px;max-height:54px}}
 @media(max-width:540px){.hero{background-position:59% center}.menu-note{margin-top:-9px}.brand-emblem{width:min(79%,280px)}}
 
+
+
+/* VESTA brand direction: botanical green, ivory and champagne; black as contrast. */
+:root{--navy:#18211D;--ivory:#F2E8D5;--botanical:#536B50;--terra:#C66B43;--champagne:#C9A66B;--charcoal:#252525;--white:#F8F5EE;--muted:#716F68;--line:#DED8CD}
+body{background:var(--white);color:#252B26}
+.site-header{background:var(--botanical);border-bottom:1px solid rgba(242,232,213,.16)}
+.main-nav,.cart-trigger{color:var(--ivory)}
+.main-nav>a:hover,.footer-admin:hover{color:var(--champagne)}
+.cart-trigger span{background:var(--champagne);color:#17211B}
+.nav-toggle span{background:var(--ivory)}
+.hero{background-color:#080B09;background-image:linear-gradient(90deg,rgba(4,8,6,.97) 0%,rgba(4,8,6,.88) 39%,rgba(4,8,6,.48) 72%,rgba(4,8,6,.28) 100%),url('uploads/menu-muestra.png');background-size:cover;background-position:center 52%;color:var(--ivory)}
+.hero:after{background:linear-gradient(0deg,rgba(0,0,0,.42),transparent 34%)}
+.hero-shade{border-color:rgba(201,166,107,.26);box-shadow:0 0 0 38px rgba(201,166,107,.035),0 0 0 92px rgba(201,166,107,.02)}
+.hero h1 em{color:var(--champagne)}
+.button-light{background:var(--champagne);color:#171D18}
+.button-light:hover{background:#E0C18A}
+.intro-band{background:var(--ivory);color:#26352B}
+.intro-band p span{color:var(--botanical)}
+.section-heading .eyebrow,.about-copy .eyebrow,.contact-copy .eyebrow{color:var(--botanical)}
+.category-pill:hover,.category-pill.active{background:var(--botanical);border-color:var(--botanical)}
+.product-card{background:#FFFEFB;border-color:#E6DFD2}
+.product-category,.text-link{color:var(--botanical)}
+.add-button{background:var(--botanical)}
+.add-button:hover{background:var(--terra)}
+.experience-band{background:var(--botanical);color:var(--ivory)}
+.experience-band .eyebrow{color:var(--champagne)}
+.experience-band em{color:var(--champagne)}
+.about-art{background:#101410;border-color:rgba(201,166,107,.4)}
+.about-art:before{border-color:rgba(201,166,107,.38)}
+.about-art .art-caption{background:#101410;color:var(--ivory)}
+.about-copy h2 em{color:var(--botanical)}
+.contact-section{background:var(--botanical)}
+.site-footer{background:#101410;color:rgba(242,232,213,.78)}
+.button-dark{background:var(--botanical)}
+.button-dark:hover{background:#394B38}
+.announcement{background:#101410;color:var(--ivory)}
+.menu-note{background:#F2E8D5;border-left-color:var(--champagne);color:#5F5A50}
+@media(max-width:800px){.main-nav{background:var(--botanical);border-top-color:rgba(242,232,213,.18)}.main-nav>a{color:var(--ivory)}.main-nav .cart-trigger{color:var(--ivory)}}

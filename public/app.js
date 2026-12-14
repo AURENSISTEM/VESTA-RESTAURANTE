@@ -23,7 +23,7 @@ function setupStorefront() {
   const page = id => store.pages?.find(x => x.id === id) || {};
   const home = page('inicio'), about = page('nosotros'), contact = page('contacto');
   $('#hero-eyebrow').textContent = home.eyebrow || 'VESTA · RESTAURANTE'; $('#hero-title').textContent = home.headline || 'El placer de ser.'; $('#hero-body').textContent = home.body || '';
-  $('#about-eyebrow').textContent = about.eyebrow || 'NUESTRA ESENCIA'; $('#about-title').innerHTML = esc(about.headline || 'Gastronomía, naturaleza y experiencias.').replace(/(naturaleza|experiencias\.?)/gi, '<em>$1</em>'); $('#about-body').textContent = about.body || '';
+  $('#about-eyebrow').textContent = about.eyebrow || 'NUESTRA ESENCIA'; $('#about-title').innerHTML = esc(about.headline || 'Gastronomía, sabor y experiencias.').replace(/(experiencias\.?)/gi, '<em>$1</em>'); $('#about-body').textContent = about.body || 'Una propuesta gastronómica cálida, contemporánea y cuidada en cada detalle.';
   $('#contact-eyebrow').textContent = contact.eyebrow || 'ESTAMOS PARA TI'; $('#contact-title').innerHTML = esc(contact.headline || 'Hagamos espacio para algo rico.').replace(/\n/g, '<br>'); $('#contact-body').textContent = contact.body || '';
   $('#hours-value').textContent = store.settings?.hours || 'Consulta por WhatsApp'; $('#zones-value').textContent = store.settings?.deliveryZones || 'Consulta cobertura';
   $('#delivery-fee-value').textContent = store.settings?.deliveryFeeCop == null ? (store.settings?.deliveryFeeNote || 'Confirma por WhatsApp según ubicación') : money(store.settings.deliveryFeeCop);
