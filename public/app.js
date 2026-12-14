@@ -2,7 +2,12 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const money = value => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(Number(value) || 0);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-const safeImage = value => /^(https:\/\/|\/assets\/|\/uploads\/)/i.test(String(value || '')) ? String(value) : '';
+const STATIC_MODE = window.VESTA_STATIC_PREVIEW === true;
+const safeImage = value => {
+  const input = String(value || '');
+  if (!/^(https:\/\/|\/assets\/|\/uploads\/|assets\/|uploads\/)/i.test(input)) return '';
+  return STATIC_MODE && input.startsWith('/') ? `.${input}` : input;
+};
 let store = { settings: {}, categories: [], products: [], pages: [] };
 let activeCategory = 'all';
 let cart = readCart();
@@ -46,7 +51,7 @@ function renderProducts() {
   const grid = $('#product-grid'); grid.innerHTML = products.map(product => {
     const category = store.categories.find(c => c.id === product.categoryId);
     const image = safeImage(product.image);
-    const dishClass = image === '/uploads/menu-muestra.png' ? `dish-${esc(product.categoryId)}` : '';
+    const dishClass = image.endsWith('/uploads/menu-muestra.png') ? `dish-${esc(product.categoryId)}` : '';
     return `<article class="product-card"><div class="product-image">${product.isExample ? '<span class="sample-badge">MENÚ DE MUESTRA</span>' : ''}${image ? `<img class="${dishClass}" loading="lazy" src="${esc(image)}" alt="${esc(product.name)}">` : `<span aria-hidden="true">V.</span>`}</div><div class="product-info"><span class="product-category">${esc(category?.name || 'VESTA')}</span><h3>${esc(product.name)}</h3><p>${esc(product.description || 'Una creación para disfrutar en VESTA.')}</p><div class="product-bottom"><span class="product-price">${product.isExample ? 'Precio de muestra · ' : ''}${money(product.priceCop)}</span>${product.isExample ? '<button class="add-button" disabled aria-label="Producto ilustrativo; pedidos próximamente">·</button>' : `<button class="add-button" data-add="${esc(product.id)}" aria-label="Agregar ${esc(product.name)} al pedido">+</button>`}</div></div></article>`;
   }).join('');
   $('#empty-menu').hidden = products.length !== 0;
@@ -98,7 +103,9 @@ function toggleAdmin(show) {
   if (show) bootAdmin();
 }
 async function bootAdmin() {
-  const root = $('#admin-screen'); root.innerHTML = '<div class="admin-login-wrap"><p style="color:white">Abriendo administración…</p></div>';
+  const root = $('#admin-screen');
+  if (STATIC_MODE) { root.innerHTML = `<div class="admin-login-wrap"><div class="admin-login"><img src="assets/vesta-logo.jpg" alt="VESTA"><span class="eyebrow">CONTENIDO DEL SITIO</span><h1>Administración de pedidos desactivada</h1><p>Esta publicación es una vista de muestra. Edita menú, precios, fotos y horarios desde Pages CMS.</p><a class="button button-dark full-width" href="https://app.pagescms.org" target="_blank" rel="noreferrer">Abrir Pages CMS ↗</a><p><a class="text-link" href="#inicio">← Volver a VESTA</a></p></div></div>`; return; }
+  root.innerHTML = '<div class="admin-login-wrap"><p style="color:white">Abriendo administración…</p></div>';
   try {
     const session = await api('/api/admin/session');
     if (!session.configured) return renderLogin('Configura una contraseña de administrador antes de habilitar el CMS. Copia .env.example como .env y define ADMIN_PASSWORD con al menos 12 caracteres.');
@@ -199,7 +206,7 @@ function pageModal(page) {
 async function route() {
   const admin = location.hash.startsWith('#admin'); toggleAdmin(admin);
   if (admin) return;
-  try { store = await api('/api/store'); setupStorefront(); } catch {}
+  if (!STATIC_MODE) { try { store = await api('/api/store'); setupStorefront(); } catch {} }
   const target = location.hash.slice(1); if (target && target !== 'inicio') document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' });
 }
 $('#cart-trigger').addEventListener('click', openCart); $('#cart-close').addEventListener('click', closeCart); $('#overlay').addEventListener('click', closeCart);
@@ -208,6 +215,13 @@ $$('[data-close]').forEach(button => button.addEventListener('click', () => docu
 $('#nav-toggle').addEventListener('click', () => { const nav = $('#main-nav'); const open = nav.classList.toggle('open'); $('#nav-toggle').setAttribute('aria-expanded', String(open)); });
 $$('#main-nav a').forEach(link => link.addEventListener('click', () => { $('#main-nav').classList.remove('open'); $('#nav-toggle').setAttribute('aria-expanded', 'false'); }));
 window.addEventListener('hashchange', route);
-try { store = await api('/api/store'); setupStorefront(); await route(); }
+try {
+  if (STATIC_MODE) {
+    const response = await fetch('store.json', { cache: 'no-store' });
+    if (!response.ok) throw new Error('No encontramos el contenido del sitio.');
+    store = await response.json();
+  } else store = await api('/api/store');
+  setupStorefront(); await route();
+}
 catch (error) { console.error(error); $('#product-grid').innerHTML = `<div class="admin-panel">No pudimos conectar con la tienda. Recarga la página en unos momentos.</div>`; }
 

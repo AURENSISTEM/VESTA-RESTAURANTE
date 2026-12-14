@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Tienda de domicilios y CMS de VESTA Restaurante",
-  "scripts": { "start": "node server/index.mjs", "dev": "node --watch server/index.mjs" },
+  "scripts": { "start": "node server/index.mjs", "dev": "node --watch server/index.mjs", "build:static": "node scripts/build-static.mjs" },
   "engines": { "node": ">=20" }
 }
 
