@@ -58,3 +58,12 @@
  .sprig-experience{width:125px;left:-32px;opacity:.22}
  .sprig-contact{width:115px;right:-28px;top:-18px}
 }
+
+
+/* VESTA botanical-forward palette: approved direction */
+body{background:var(--botanical);color:var(--ivory)}
+.site-header{background:var(--botanical);color:var(--ivory);border-bottom-color:rgba(242,232,213,.18)}
+.main-nav>a,.cart-trigger{color:var(--ivory)}
+.cart-trigger .cart-count{background:var(--champagne);color:var(--navy)}
+.menu-section,.intro-band,.about-section{background:var(--ivory);color:var(--navy)}
+.menu-section .section-heading .eyebrow,.about-section .about-copy .eyebrow{color:var(--botanical)}
