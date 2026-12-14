@@ -45,7 +45,7 @@ export function SiteFooter() {
           <div>
             <h2 className="text-[0.65rem] font-bold uppercase tracking-[0.22em] text-champagne">Hablemos pronto</h2>
             <p className="mt-5 text-sm leading-6 text-ivory/65">
-              Teléfono, WhatsApp, cobertura y horarios están pendientes de confirmación.
+              Pedidos por WhatsApp: +57 315 504 4506 · Cobertura: Mesa de los Santos y Los Santos, Santander. Horarios editables desde el CMS.
             </p>
             {VESTA_CONFIG.instagramUrl ? (
               <a
@@ -64,9 +64,9 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="flex flex-col gap-4 pt-7 text-[0.65rem] leading-5 text-ivory/45 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 VESTA RESTAURANTE · Versión demostrativa, no operativa comercialmente.</p>
+          <p>© 2026 VESTA RESTAURANTE · EL PLACER DE SER.</p>
           <p className="inline-flex items-center gap-2">
-            <Leaf className="size-3.5 text-botanical" aria-hidden="true" /> Marca tipográfica y fotografías provisionales
+            <Leaf className="size-3.5 text-botanical" aria-hidden="true" /> Gastronomía · Naturaleza · Experiencias
           </p>
         </div>
       </div>
