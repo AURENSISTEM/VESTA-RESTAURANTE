@@ -16,6 +16,7 @@ let toastTimer;
 
 function readCart() { try { return JSON.parse(localStorage.getItem('vesta-cart') || '[]').filter(x => x.productId && x.quantity > 0); } catch { return []; } }
 function persistCart() { try { localStorage.setItem('vesta-cart', JSON.stringify(cart)); } catch {} renderCart(); }
+function whatsappHref() { const number = String(store.settings?.whatsapp || '').replace(/\D/g, ''); return number ? `https://wa.me/${number}` : ''; }
 function setupStorefront() {
   const announcement = $('#announcement');
   if (store.settings?.announcement) { announcement.textContent = store.settings.announcement; announcement.hidden = false; }
