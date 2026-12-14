@@ -149,17 +149,33 @@ async function submitCheckout(event) {
   const subtotal = items.reduce((sum, item) => sum + item.orderUnitPrice * item.quantity, 0);
   const fee = Number(store.settings?.deliveryFeeCop);
   const hasFee = store.settings?.deliveryFeeCop !== null && store.settings?.deliveryFeeCop !== '' && Number.isFinite(fee);
-  const lines = items.map(item => { const mods=[item.sizeCm?`${item.sizeCm} cm`:'',...(item.removedIngredients||[]).map(v=>`sin ${v}`),item.note].filter(Boolean).join(', '); return `• ${item.quantity} × ${item.name}${mods?' ('+mods+')':''} — ${money(item.orderUnitPrice * item.quantity)}${item.isExample ? ' (precio de referencia)' : ''}`; });
+  const lines = items.map(item => {
+    const mods=[item.sizeCm?`${item.sizeCm} cm`:'',...(item.removedIngredients||[]).map(v=>`Sin ${v}`),item.note].filter(Boolean);
+    return [`${item.quantity} × ${item.name}`, ...mods.map(value=>`   · ${value}`), `   ${money(item.orderUnitPrice * item.quantity)}${item.isExample ? ' · Precio de referencia' : ''}`].join('\n');
+  });
   const message = [
-    'Hola, VESTA. Quiero hacer este pedido:', '', ...lines, '',
-    `Subtotal: ${money(subtotal)}`,
-    `Domicilio: ${hasFee ? money(fee) : 'por confirmar según ubicación'}`,
-    `Total: ${hasFee ? money(subtotal + fee) : 'por confirmar'}`, '',
-    `Nombre: ${customer.name}`, `Celular: ${customer.phone}`,
-    `Dirección: ${customer.address}${customer.neighborhood ? `, ${customer.neighborhood}` : ''}`,
-    customer.note ? `Indicaciones: ${customer.note}` : '', '',
-    items.some(item => item.isExample) ? 'Entiendo que los precios e imágenes marcados como referencia deben confirmarse con VESTA por WhatsApp.' : '',
-    'Quedo atento/a a la confirmación de disponibilidad, domicilio y valor final.'
+    '🌿 VESTA RESTAURANTE',
+    'EL PLACER DE SER',
+    '━━━━━━━━━━━━━━━━━━',
+    '🛍️  RESUMEN DEL PEDIDO',
+    '',
+    ...lines.flatMap((line,index)=>index===0?[line]:['',line]),
+    '',
+    '━━━━━━━━━━━━━━━━━━',
+    '💳  RESUMEN DE PAGO',
+    `Subtotal     ${money(subtotal)}`,
+    `Domicilio    ${hasFee ? money(fee) : 'Por confirmar'}`,
+    `TOTAL        ${hasFee ? money(subtotal + fee) : 'Por confirmar'}`,
+    '',
+    '━━━━━━━━━━━━━━━━━━',
+    '📍  DATOS DE ENTREGA',
+    `Nombre       ${customer.name}`,
+    `Celular      ${customer.phone}`,
+    `Dirección    ${customer.address}${customer.neighborhood ? `, ${customer.neighborhood}` : ''}`,
+    customer.note ? `Indicaciones  ${customer.note}` : '',
+    '',
+    items.some(item => item.isExample) ? 'ℹ️ Algunos productos tienen precios o imágenes de referencia; se confirmarán antes de aceptar el pedido.' : '',
+    'Por favor confirma disponibilidad, valor del domicilio y total final. ¡Gracias!'
   ].filter(Boolean).join('\n');
   const url = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
   const opened = window.open(url, '_blank');
