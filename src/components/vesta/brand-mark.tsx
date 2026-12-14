@@ -8,31 +8,15 @@ interface BrandMarkProps {
   className?: string;
 }
 
-// Marca tipográfica provisional. Reemplazar este componente por el logo maestro aprobado.
 export function BrandMark({ inverse = false, compact = false, className }: BrandMarkProps) {
   return (
-    <Link
-      to="/"
-      aria-label="VESTA Restaurante, ir al inicio"
-      className={cn("inline-flex flex-col items-start leading-none", className)}
-    >
-      <span
-        className={cn(
-          "font-display font-medium tracking-[0.24em]",
-          compact ? "text-3xl" : "text-4xl sm:text-[2.75rem]",
-          inverse ? "text-ivory" : "text-night",
-        )}
-      >
-        VESTA
-      </span>
-      <span
-        className={cn(
-          "mt-1.5 text-[0.55rem] font-semibold tracking-[0.42em]",
-          inverse ? "text-champagne" : "text-botanical",
-        )}
-      >
-        RESTAURANTE
-      </span>
+    <Link to="/" aria-label="VESTA Restaurante, ir al inicio" className={cn("inline-flex shrink-0", className)}>
+      <img
+        src="/assets/vesta-logo-horizontal.jpg"
+        alt="VESTA · El placer de ser · Restaurante"
+        className={cn("w-auto object-contain", compact ? "h-12 max-w-[13rem]" : "h-20 max-w-[22rem]")}
+        loading="eager"
+      />
     </Link>
   );
 }
