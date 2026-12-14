@@ -1,0 +1,12 @@
+{
+  "name": "Pizza de la casa · Muestra",
+  "categoryId": "content/categories/pizza.json",
+  "description": "Producto ilustrativo. Imagen y precio referenciales; se actualizarán con la receta y costos finales.",
+  "priceCop": 29900,
+  "image": "/uploads/menu-muestra.png",
+  "active": true,
+  "featured": false,
+  "isExample": true,
+  "order": 1
+}
+

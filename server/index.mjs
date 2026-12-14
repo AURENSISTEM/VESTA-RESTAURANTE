@@ -226,6 +226,7 @@ async function api(req, res, route) {
     for (const line of data.items.slice(0, 40)) {
       const product = store.products.find(p => p.id === String(line.productId) && p.active);
       if (!product) return send(res, 400, { error: 'Uno de los productos del carrito ya no está disponible. Actualiza tu pedido.' });
+      if (product.isExample) return send(res, 409, { error: 'Este producto y su precio son solo de muestra. VESTA publicará el menú oficial pronto.' });
       const quantity = Math.max(1, Math.min(30, Math.floor(Number(line.quantity) || 1)));
       items.push({ productId: product.id, name: product.name, priceCop: product.priceCop, quantity, note: clean(line.note, 180) });
     }

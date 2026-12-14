@@ -1,0 +1,12 @@
+{
+  "name": "Sushi VESTA · Muestra",
+  "categoryId": "content/categories/sushi.json",
+  "description": "Producto ilustrativo. Imagen y precio referenciales; se actualizarán con la receta y costos finales.",
+  "priceCop": 34900,
+  "image": "/uploads/menu-muestra.png",
+  "active": true,
+  "featured": false,
+  "isExample": true,
+  "order": 1
+}
+

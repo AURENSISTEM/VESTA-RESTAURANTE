@@ -13,6 +13,7 @@ content:
       - { name: address, label: Dirección, type: text }
       - { name: hours, label: Horarios, type: text }
       - { name: deliveryZones, label: Zonas de domicilio, type: text }
+      - { name: deliveryFeeNote, label: Cómo se calcula el domicilio, type: text }
       - { name: deliveryFeeCop, label: Domicilio (COP; vacío para confirmar), type: number }
       - { name: minimumOrderCop, label: Pedido mínimo (COP), type: number }
       - { name: announcement, label: Aviso superior, type: string }
@@ -69,6 +70,7 @@ content:
       - { name: image, label: Fotografía, type: image }
       - { name: active, label: Disponible para pedir, type: boolean }
       - { name: featured, label: Destacado, type: boolean }
+      - { name: isExample, label: Es precio de muestra (no se puede pedir), type: boolean }
       - { name: order, label: Orden, type: number }
 
 settings:
