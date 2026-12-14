@@ -9,6 +9,7 @@ on:
       - 'scripts/build-static.mjs'
       - 'package.json'
       - '.github/workflows/pages.yml'
+      - 'index.html'
   workflow_dispatch:
 
 permissions:

@@ -1,0 +1,116 @@
+{
+  "settings": {
+    "brand": "VESTA",
+    "tagline": "EL PLACER DE SER",
+    "descriptor": "RESTAURANTE",
+    "whatsapp": "573155044506",
+    "instagram": "",
+    "address": "",
+    "hours": "",
+    "deliveryZones": "Mesa de los Santos, Santander",
+    "deliveryFeeNote": "El costo del domicilio depende de la ubicación. Confirma el valor por WhatsApp.",
+    "deliveryFeeCop": null,
+    "minimumOrderCop": null,
+    "announcement": "MENÚ DE REFERENCIA · Confirma precios, disponibilidad y domicilio directamente por WhatsApp.",
+    "currency": "COP",
+    "colors": {
+      "navy": "#101D2C",
+      "ivory": "#F2E8D5",
+      "botanical": "#536B50",
+      "terracotta": "#C66B43",
+      "champagne": "#C9A66B",
+      "charcoal": "#252525"
+    }
+  },
+  "categories": [
+    {
+      "name": "Pizza",
+      "description": "",
+      "active": true,
+      "order": 1,
+      "id": "pizza"
+    },
+    {
+      "name": "Pastas",
+      "description": "",
+      "active": true,
+      "order": 2,
+      "id": "pastas"
+    },
+    {
+      "name": "Sushi",
+      "description": "",
+      "active": true,
+      "order": 3,
+      "id": "sushi"
+    }
+  ],
+  "products": [
+    {
+      "name": "Pasta VESTA · Muestra",
+      "categoryId": "pastas",
+      "description": "Producto ilustrativo. Imagen y precio referenciales; se actualizarán con la receta y costos finales.",
+      "priceCop": 26900,
+      "image": "/uploads/menu-muestra.png",
+      "active": true,
+      "featured": false,
+      "isExample": true,
+      "order": 1,
+      "id": "pasta-muestra"
+    },
+    {
+      "name": "Pizza de la casa · Muestra",
+      "categoryId": "pizza",
+      "description": "Producto ilustrativo. Imagen y precio referenciales; se actualizarán con la receta y costos finales.",
+      "priceCop": 29900,
+      "image": "/uploads/menu-muestra.png",
+      "active": true,
+      "featured": false,
+      "isExample": true,
+      "order": 1,
+      "id": "pizza-muestra"
+    },
+    {
+      "name": "Sushi VESTA · Muestra",
+      "categoryId": "sushi",
+      "description": "Producto ilustrativo. Imagen y precio referenciales; se actualizarán con la receta y costos finales.",
+      "priceCop": 34900,
+      "image": "/uploads/menu-muestra.png",
+      "active": true,
+      "featured": false,
+      "isExample": true,
+      "order": 1,
+      "id": "sushi-muestra"
+    }
+  ],
+  "pages": [
+    {
+      "id": "contacto",
+      "title": "Contacto",
+      "eyebrow": "ESTAMOS PARA TI",
+      "headline": "Hagamos espacio para algo rico.",
+      "body": "Escríbenos para consultar horarios, cobertura y disponibilidad.",
+      "active": true,
+      "order": 999
+    },
+    {
+      "id": "inicio",
+      "title": "Inicio",
+      "eyebrow": "VESTA · RESTAURANTE",
+      "headline": "El placer de ser.",
+      "body": "Sabores para compartir, momentos para recordar.",
+      "active": true,
+      "order": 999
+    },
+    {
+      "id": "nosotros",
+      "title": "Nuestra esencia",
+      "eyebrow": "NUESTRA ESENCIA",
+      "headline": "Gastronomía, naturaleza y experiencias.",
+      "body": "VESTA nace para disfrutar los buenos momentos alrededor de la mesa. Una marca cálida, contemporánea y conectada con la naturaleza.",
+      "active": true,
+      "order": 999
+    }
+  ]
+}
+
