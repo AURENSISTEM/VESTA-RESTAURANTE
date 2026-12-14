@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Leaf, MoveUpRight, Sparkles } from "lucide-react";
 
-import heroPizza from "@/assets/vesta-hero-pizza.jpg";
-import conceptImage from "@/assets/concepto-vesta.jpg";
+const heroPizza = "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=2000&q=90";
+const conceptImage = "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=85";
 import { Button } from "@/components/ui/button";
 import { DemoNotice } from "@/components/vesta/demo-notice";
 import { ProductCard } from "@/components/vesta/product-card";
