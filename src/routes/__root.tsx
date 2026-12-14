@@ -17,6 +17,7 @@ import { SiteHeader } from "@/components/vesta/site-header";
 import { SiteFooter } from "@/components/vesta/site-footer";
 import { Toaster } from "@/components/ui/sonner";
 import { Button } from "@/components/ui/button";
+import { PromotionPopup } from "@/components/vesta/promotion-popup";
 
 function NotFoundComponent() {
   return (
@@ -141,6 +142,7 @@ function RootComponent() {
           Saltar al contenido
         </a>
         <SiteHeader />
+        <PromotionPopup />
         <div id="main-content">
           <Outlet />
         </div>
