@@ -1,0 +1,23 @@
+{
+  "brand": "VESTA",
+  "tagline": "EL PLACER DE SER",
+  "descriptor": "RESTAURANTE",
+  "whatsapp": "",
+  "instagram": "",
+  "address": "",
+  "hours": "",
+  "deliveryZones": "",
+  "deliveryFeeCop": null,
+  "minimumOrderCop": null,
+  "announcement": "",
+  "currency": "COP",
+  "colors": {
+    "navy": "#101D2C",
+    "ivory": "#F2E8D5",
+    "botanical": "#536B50",
+    "terracotta": "#C66B43",
+    "champagne": "#C9A66B",
+    "charcoal": "#252525"
+  }
+}
+

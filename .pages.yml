@@ -1,0 +1,77 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: restaurant_settings
+    label: Datos del restaurante
+    type: file
+    path: content/settings.json
+    fields:
+      - { name: whatsapp, label: WhatsApp de pedidos, type: string }
+      - { name: instagram, label: Instagram, type: string }
+      - { name: address, label: Dirección, type: text }
+      - { name: hours, label: Horarios, type: text }
+      - { name: deliveryZones, label: Zonas de domicilio, type: text }
+      - { name: deliveryFeeCop, label: Domicilio (COP; vacío para confirmar), type: number }
+      - { name: minimumOrderCop, label: Pedido mínimo (COP), type: number }
+      - { name: announcement, label: Aviso superior, type: string }
+
+  - name: site_pages
+    label: Páginas del sitio
+    type: collection
+    path: content/pages
+    format: json
+    filename: '{id}.json'
+    operations: { create: false, rename: false, delete: false }
+    view:
+      fields: [title, headline]
+    fields:
+      - { name: id, label: Identificador, type: string, required: true }
+      - { name: title, label: Nombre interno, type: string, required: true }
+      - { name: eyebrow, label: Texto superior, type: string }
+      - { name: headline, label: Titular, type: string, required: true }
+      - { name: body, label: Texto, type: text }
+
+  - name: menu_categories
+    label: Categorías del menú
+    type: collection
+    path: content/categories
+    format: json
+    filename: '{name}.json'
+    operations: { delete: false }
+    view:
+      fields: [name, active, order]
+    fields:
+      - { name: name, label: Nombre de categoría, type: string, required: true }
+      - { name: description, label: Descripción, type: text }
+      - { name: active, label: Visible en la tienda, type: boolean }
+      - { name: order, label: Orden, type: number }
+
+  - name: menu_products
+    label: Productos y precios
+    type: collection
+    path: content/products
+    format: json
+    filename: '{name}.json'
+    operations: { delete: false }
+    view:
+      fields: [name, categoryId, priceCop, active]
+    fields:
+      - { name: name, label: Nombre del producto, type: string, required: true }
+      - name: categoryId
+        label: Categoría
+        type: reference
+        options:
+          collection: menu_categories
+      - { name: description, label: Descripción, type: text }
+      - { name: priceCop, label: Precio (COP), type: number, required: true }
+      - { name: image, label: Fotografía, type: image }
+      - { name: active, label: Disponible para pedir, type: boolean }
+      - { name: featured, label: Destacado, type: boolean }
+      - { name: order, label: Orden, type: number }
+
+settings:
+  content:
+    merge: true
+
