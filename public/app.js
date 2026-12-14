@@ -105,6 +105,21 @@ function addConfiguredPizza(event) {
   else cart.push({productId:product.id,key,quantity:1,sizeCm:Number(size),unitPrice:price,removedIngredients:removed,note});
   persistCart(); $('#product-modal').close(); toast(`${product.name} agregado a tu pedido`); editingProduct=null;
 }
+function changeCartQuantity(index, delta) {
+  const line = cart[index];
+  if (!line) return;
+  const next = Number(line.quantity) + delta;
+  if (next > MAX_CART_ITEM_QUANTITY) { toast(`Máximo ${MAX_CART_ITEM_QUANTITY} unidades por producto`); return; }
+  if (next <= 0) {
+    cart.splice(index, 1);
+    persistCart();
+    toast('Producto eliminado del pedido');
+    return;
+  }
+  line.quantity = next;
+  persistCart();
+  if (delta < 0) toast('Se quitó una unidad del pedido');
+}
 function renderCart() {
   const lines = $('#cart-lines');
   const resolved = cart.map(line => ({ line, product: store.products.find(p => p.id === line.productId) })).filter(x => x.product);
@@ -120,15 +135,17 @@ function renderCart() {
     const image=safeImage(product.image);
     return `<article class="cart-line">${image ? `<img class="cart-line-image" src="${esc(image)}" alt="${esc(product.name)}" loading="lazy">` : '<span class="cart-line-image cart-line-placeholder" aria-hidden="true">V.</span>'}<div class="cart-line-main"><h3>${esc(product.name)}</h3><small>${details?esc(details)+' · ':''}${money(unit)} c/u</small><div class="quantity-control"><button type="button" data-qty="-1" data-index="${i}" aria-label="Quitar uno">−</button><span>${line.quantity}</span><button type="button" data-qty="1" data-index="${i}" aria-label="Agregar uno" ${line.quantity >= MAX_CART_ITEM_QUANTITY ? "disabled" : ""}>+</button><button type="button" class="remove-line" data-remove-index="${i}" aria-label="Quitar una unidad de ${esc(product.name)}" title="Quitar una unidad"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5" /></svg></button></div></div><span class="cart-line-price">${money(unit * line.quantity)}</span></article>`;
   }).join('') : '<p class="cart-empty">Tu pedido está vacío.<br>Encuentra algo rico en el menú.</p>';
-  $$('[data-qty]', lines).forEach(btn => btn.addEventListener('click', () => {
-    const line = cart[Number(btn.dataset.index)]; if (!line) return;
-    const next = line.quantity + Number(btn.dataset.qty);
-    if (next > MAX_CART_ITEM_QUANTITY) { toast(`Máximo ${MAX_CART_ITEM_QUANTITY} unidades por producto`); return; }
-    line.quantity = next;
-    if (line.quantity < 1) cart = cart.filter(x => x !== line);
-    persistCart();
+  $('[data-qty]', lines).forEach(btn => btn.addEventListener('click', () => {
+    const index = Number(btn.dataset.index);
+    const delta = Number(btn.dataset.qty);
+    if (!Number.isInteger(index) || ![-1, 1].includes(delta)) return;
+    changeCartQuantity(index, delta);
   }));
-  lines.querySelectorAll('[data-remove-index]').forEach(btn => btn.addEventListener('click', () => { const index=Number(btn.dataset.removeIndex); if (!Number.isInteger(index) || !cart[index]) return; const line=cart[index]; if (line.quantity > 1) { line.quantity -= 1; persistCart(); toast('Se quitó una unidad del pedido'); } else { cart.splice(index,1); persistCart(); toast('Producto eliminado del pedido'); } }));
+  lines.querySelectorAll('[data-remove-index]').forEach(btn => btn.addEventListener('click', () => {
+    const index = Number(btn.dataset.removeIndex);
+    if (!Number.isInteger(index)) return;
+    changeCartQuantity(index, -1);
+  }));
   $('#checkout-open').disabled = !cart.length; $('#checkout-open').style.opacity = cart.length ? '1' : '.55';
 }
 function openCart() { $('#overlay').hidden = false; $('#cart-drawer').classList.add('open'); $('#cart-drawer').setAttribute('aria-hidden', 'false'); document.body.classList.add('locked'); }
