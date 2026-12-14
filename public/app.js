@@ -24,6 +24,12 @@ function readCart() {
   } catch { return []; }
 }
 function persistCart() { try { localStorage.setItem('vesta-cart', JSON.stringify(cart)); } catch {} renderCart(); }
+function getUnitPrice(line, product) {
+  const value = line?.unitPrice;
+  return value !== undefined && value !== null && value !== '' && Number.isFinite(Number(value)) && Number(value) >= 0
+    ? Number(value)
+    : Math.max(0, Number(product?.priceCop) || 0);
+}
 function whatsappHref() { const number = String(store.settings?.whatsapp || '').replace(/\D/g, ''); return number ? `https://wa.me/${number}` : ''; }
 function setupStorefront() {
   const announcement = $('#announcement');
@@ -68,7 +74,9 @@ function addToCart(productId) {
 }
 function openPizzaCustomizer(product) {
   editingProduct = product;
-  const p30 = Number(product.price30Cop), p40 = Number(product.price40Cop);
+  const configuredPrice = value => Number.isFinite(Number(value)) && Number(value) > 0 && (!product.isExample || Number(value) >= 1000);
+  const p30 = configuredPrice(product.price30Cop) ? Number(product.price30Cop) : 0;
+  const p40 = configuredPrice(product.price40Cop) ? Number(product.price40Cop) : 0;
   const ingredients = String(product.pizzaIngredients || '').split(',').map(x => x.trim()).filter(Boolean);
   $('#product-modal-title').textContent = product.name;
   $('#product-modal-description').textContent = product.description || 'Elige el tamaño y ajusta los ingredientes a tu gusto.';
@@ -105,6 +113,12 @@ function addConfiguredPizza(event) {
   else cart.push({productId:product.id,key,quantity:1,sizeCm:Number(size),unitPrice:price,removedIngredients:removed,note});
   persistCart(); $('#product-modal').close(); toast(`${product.name} agregado a tu pedido`); editingProduct=null;
 }
+function removeCartLine(index) {
+  if (!Number.isInteger(index) || index < 0 || index >= cart.length) return;
+  const [removed] = cart.splice(index, 1);
+  persistCart();
+  toast('Producto eliminado del pedido');
+}
 function changeCartQuantity(index, delta) {
   const line = cart[index];
   if (!line) return;
@@ -123,17 +137,21 @@ function changeCartQuantity(index, delta) {
 function renderCart() {
   const lines = $('#cart-lines');
   const resolved = cart.map(line => ({ line, product: store.products.find(p => p.id === line.productId) })).filter(x => x.product);
+  const previousLength = cart.length;
   cart = resolved.map(x => x.line);
+  if (cart.length !== previousLength) {
+    try { localStorage.setItem('vesta-cart', JSON.stringify(cart)); } catch {}
+  }
   const count = cart.reduce((sum, x) => sum + x.quantity, 0); $('#cart-count').textContent = count;
-  const subtotal = resolved.reduce((sum, x) => sum + (Number(x.line.unitPrice) || x.product.priceCop) * x.line.quantity, 0);
+  const subtotal = resolved.reduce((sum, x) => sum + getUnitPrice(x.line, x.product) * x.line.quantity, 0);
   $('#cart-subtotal').textContent = money(subtotal);
   const fee = store.settings?.deliveryFeeCop;
   $('#delivery-note').textContent = fee == null ? (store.settings?.deliveryFeeNote || 'El valor del domicilio se confirma al hacer el pedido.') : `Domicilio: ${money(fee)}.`;
   lines.innerHTML = resolved.length ? resolved.map(({ line, product },i) => {
-    const unit=Number(line.unitPrice)||product.priceCop;
+    const unit=getUnitPrice(line, product);
     const details=[line.sizeCm?`${line.sizeCm} cm`: '',...(line.removedIngredients||[]).map(x=>`Sin ${x}`),line.note].filter(Boolean).join(' · ');
     const image=safeImage(product.image);
-    return `<article class="cart-line">${image ? `<img class="cart-line-image" src="${esc(image)}" alt="${esc(product.name)}" loading="lazy">` : '<span class="cart-line-image cart-line-placeholder" aria-hidden="true">V.</span>'}<div class="cart-line-main"><h3>${esc(product.name)}</h3><small>${details?esc(details)+' · ':''}${money(unit)} c/u</small><div class="quantity-control"><button type="button" data-qty="-1" data-index="${i}" aria-label="Quitar uno">−</button><span>${line.quantity}</span><button type="button" data-qty="1" data-index="${i}" aria-label="Agregar uno" ${line.quantity >= MAX_CART_ITEM_QUANTITY ? "disabled" : ""}>+</button><button type="button" class="remove-line" data-remove-index="${i}" aria-label="Quitar una unidad de ${esc(product.name)}" title="Quitar una unidad"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5" /></svg></button></div></div><span class="cart-line-price">${money(unit * line.quantity)}</span></article>`;
+    return `<article class="cart-line">${image ? `<img class="cart-line-image" src="${esc(image)}" alt="${esc(product.name)}" loading="lazy">` : '<span class="cart-line-image cart-line-placeholder" aria-hidden="true">V.</span>'}<div class="cart-line-main"><h3>${esc(product.name)}</h3><small>${details?esc(details)+' · ':''}${money(unit)} c/u</small><div class="quantity-control"><button type="button" data-qty="-1" data-index="${i}" aria-label="Quitar uno">−</button><span>${line.quantity}</span><button type="button" data-qty="1" data-index="${i}" aria-label="Agregar uno" ${line.quantity >= MAX_CART_ITEM_QUANTITY ? "disabled" : ""}>+</button><button type="button" class="remove-line" data-remove-index="${i}" aria-label="Eliminar ${esc(product.name)} del pedido" title="Eliminar producto"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5" /></svg></button></div></div><span class="cart-line-price">${money(unit * line.quantity)}</span></article>`;
   }).join('') : '<p class="cart-empty">Tu pedido está vacío.<br>Encuentra algo rico en el menú.</p>';
   $$('[data-qty]', lines).forEach(btn => btn.addEventListener('click', () => {
     const index = Number(btn.dataset.index);
@@ -144,7 +162,7 @@ function renderCart() {
   lines.querySelectorAll('[data-remove-index]').forEach(btn => btn.addEventListener('click', () => {
     const index = Number(btn.dataset.removeIndex);
     if (!Number.isInteger(index)) return;
-    changeCartQuantity(index, -1);
+    removeCartLine(index);
   }));
   $('#checkout-open').disabled = !cart.length; $('#checkout-open').style.opacity = cart.length ? '1' : '.55';
 }
@@ -152,7 +170,7 @@ function openCart() { $('#overlay').hidden = false; $('#cart-drawer').classList.
 function closeCart() { $('#overlay').hidden = true; $('#cart-drawer').classList.remove('open'); $('#cart-drawer').setAttribute('aria-hidden', 'true'); document.body.classList.remove('locked'); }
 function openCheckout() {
   if (!cart.length) return;
-  closeCart(); const rows = cart.map(x => { const p = store.products.find(y => y.id === x.productId); const price=Number(x.unitPrice)||p?.priceCop||0; const mods=[x.sizeCm?`${x.sizeCm} cm`:'',...(x.removedIngredients||[]).map(v=>`sin ${v}`),x.note].filter(Boolean).join(', '); return p ? `${x.quantity} × ${p.name}${mods?' ('+mods+')':''} — ${money(price*x.quantity)}` : ''; }).filter(Boolean);
+  closeCart(); const rows = cart.map(x => { const p = store.products.find(y => y.id === x.productId); const price=getUnitPrice(x,p); const mods=[x.sizeCm?`${x.sizeCm} cm`:'',...(x.removedIngredients||[]).map(v=>`sin ${v}`),x.note].filter(Boolean).join(', '); return p ? `${x.quantity} × ${p.name}${mods?' ('+mods+')':''} — ${money(price*x.quantity)}` : ''; }).filter(Boolean);
   $('#checkout-summary').textContent = `${rows.join('\n')}\nSubtotal: ${$('#cart-subtotal').textContent}${store.settings?.deliveryFeeCop == null ? '\nDomicilio por confirmar con el restaurante.' : `\nDomicilio: ${money(store.settings.deliveryFeeCop)}`}`;
   $('#checkout-error').textContent = ''; $('#checkout-modal').showModal();
 }
@@ -161,7 +179,7 @@ async function submitCheckout(event) {
   const whatsapp = String(store.settings?.whatsapp || '').replace(/\D/g, '');
   if (!whatsapp) { error.textContent = 'VESTA aún no ha configurado su WhatsApp de pedidos.'; return; }
   const customer = { name: String(form.get('name') || '').trim(), phone: String(form.get('phone') || '').trim(), neighborhood: String(form.get('neighborhood') || '').trim(), address: String(form.get('address') || '').trim(), note: String(form.get('note') || '').trim() };
-  const items = cart.map(line => { const p = store.products.find(x => x.id === line.productId); return p ? { ...p, ...line, quantity: line.quantity, orderUnitPrice:Number(line.unitPrice)||p.priceCop } : null; }).filter(Boolean);
+  const items = cart.map(line => { const p = store.products.find(x => x.id === line.productId); return p ? { ...p, ...line, quantity: line.quantity, orderUnitPrice:getUnitPrice(line,p) } : null; }).filter(Boolean);
   if (!items.length) { error.textContent = 'Tu pedido está vacío. Agrega algo del menú para continuar.'; return; }
   const subtotal = items.reduce((sum, item) => sum + item.orderUnitPrice * item.quantity, 0);
   const fee = Number(store.settings?.deliveryFeeCop);
