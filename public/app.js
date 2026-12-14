@@ -14,7 +14,15 @@ let activeCategory = 'all';
 let cart = readCart();
 let toastTimer;
 
-function readCart() { try { return JSON.parse(localStorage.getItem('vesta-cart') || '[]').filter(x => x.productId && x.quantity > 0); } catch { return []; } }
+const MAX_CART_ITEM_QUANTITY = 30;
+function readCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('vesta-cart') || '[]');
+    if (!Array.isArray(saved)) return [];
+    return saved.filter(line => line && typeof line.productId === 'string' && line.productId.trim() && Number.isFinite(Number(line.quantity)) && Number(line.quantity) > 0)
+      .map(line => ({ ...line, quantity: Math.min(MAX_CART_ITEM_QUANTITY, Math.floor(Number(line.quantity))) }));
+  } catch { return []; }
+}
 function persistCart() { try { localStorage.setItem('vesta-cart', JSON.stringify(cart)); } catch {} renderCart(); }
 function whatsappHref() { const number = String(store.settings?.whatsapp || '').replace(/\D/g, ''); return number ? `https://wa.me/${number}` : ''; }
 function setupStorefront() {
@@ -112,7 +120,14 @@ function renderCart() {
     const image=safeImage(product.image);
     return `<article class="cart-line">${image ? `<img class="cart-line-image" src="${esc(image)}" alt="${esc(product.name)}" loading="lazy">` : '<span class="cart-line-image cart-line-placeholder" aria-hidden="true">V.</span>'}<div class="cart-line-main"><h3>${esc(product.name)}</h3><small>${details?esc(details)+' · ':''}${money(unit)} c/u</small><div class="quantity-control"><button type="button" data-qty="-1" data-index="${i}" aria-label="Quitar uno">−</button><span>${line.quantity}</span><button type="button" data-qty="1" data-index="${i}" aria-label="Agregar uno">+</button><button type="button" class="remove-line" data-remove-index="${i}" aria-label="Eliminar ${esc(product.name)}" title="Eliminar producto">🗑️</button></div></div><span class="cart-line-price">${money(unit * line.quantity)}</span></article>`;
   }).join('') : '<p class="cart-empty">Tu pedido está vacío.<br>Encuentra algo rico en el menú.</p>';
-  $$('[data-qty]', lines).forEach(btn => btn.addEventListener('click', () => { const line = cart[Number(btn.dataset.index)]; if (!line) return; line.quantity += Number(btn.dataset.qty); if (line.quantity < 1) cart = cart.filter(x => x !== line); persistCart(); }));
+  $('[data-qty]', lines).forEach(btn => btn.addEventListener('click', () => {
+    const line = cart[Number(btn.dataset.index)]; if (!line) return;
+    const next = line.quantity + Number(btn.dataset.qty);
+    if (next > MAX_CART_ITEM_QUANTITY) { toast(`Máximo ${MAX_CART_ITEM_QUANTITY} unidades por producto`); return; }
+    line.quantity = next;
+    if (line.quantity < 1) cart = cart.filter(x => x !== line);
+    persistCart();
+  }));
   lines.querySelectorAll('[data-remove-index]').forEach(btn => btn.addEventListener('click', () => { const index=Number(btn.dataset.removeIndex); if (!Number.isInteger(index) || !cart[index]) return; cart.splice(index,1); persistCart(); toast('Producto eliminado del pedido'); }));
   $('#checkout-open').disabled = !cart.length; $('#checkout-open').style.opacity = cart.length ? '1' : '.55';
 }
