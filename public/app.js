@@ -19,7 +19,7 @@ function readCart() {
   try {
     const saved = JSON.parse(localStorage.getItem('vesta-cart') || '[]');
     if (!Array.isArray(saved)) return [];
-    return saved.filter(line => line && typeof line.productId === 'string' && line.productId.trim() && Number.isFinite(Number(line.quantity)) && Number(line.quantity) > 0)
+    return saved.filter(line => line && typeof line.productId === 'string' && line.productId.trim() && Number.isFinite(Number(line.quantity)) && Math.floor(Number(line.quantity)) > 0)
       .map(line => ({ ...line, quantity: Math.min(MAX_CART_ITEM_QUANTITY, Math.floor(Number(line.quantity))) }));
   } catch { return []; }
 }
@@ -118,7 +118,7 @@ function renderCart() {
     const unit=Number(line.unitPrice)||product.priceCop;
     const details=[line.sizeCm?`${line.sizeCm} cm`: '',...(line.removedIngredients||[]).map(x=>`Sin ${x}`),line.note].filter(Boolean).join(' · ');
     const image=safeImage(product.image);
-    return `<article class="cart-line">${image ? `<img class="cart-line-image" src="${esc(image)}" alt="${esc(product.name)}" loading="lazy">` : '<span class="cart-line-image cart-line-placeholder" aria-hidden="true">V.</span>'}<div class="cart-line-main"><h3>${esc(product.name)}</h3><small>${details?esc(details)+' · ':''}${money(unit)} c/u</small><div class="quantity-control"><button type="button" data-qty="-1" data-index="${i}" aria-label="Quitar uno">−</button><span>${line.quantity}</span><button type="button" data-qty="1" data-index="${i}" aria-label="Agregar uno">+</button><button type="button" class="remove-line" data-remove-index="${i}" aria-label="Eliminar ${esc(product.name)}" title="Eliminar producto">🗑️</button></div></div><span class="cart-line-price">${money(unit * line.quantity)}</span></article>`;
+    return `<article class="cart-line">${image ? `<img class="cart-line-image" src="${esc(image)}" alt="${esc(product.name)}" loading="lazy">` : '<span class="cart-line-image cart-line-placeholder" aria-hidden="true">V.</span>'}<div class="cart-line-main"><h3>${esc(product.name)}</h3><small>${details?esc(details)+' · ':''}${money(unit)} c/u</small><div class="quantity-control"><button type="button" data-qty="-1" data-index="${i}" aria-label="Quitar uno">−</button><span>${line.quantity}</span><button type="button" data-qty="1" data-index="${i}" aria-label="Agregar uno" ${line.quantity >= MAX_CART_ITEM_QUANTITY ? "disabled" : ""}>+</button><button type="button" class="remove-line" data-remove-index="${i}" aria-label="Eliminar ${esc(product.name)}" title="Eliminar producto">🗑️</button></div></div><span class="cart-line-price">${money(unit * line.quantity)}</span></article>`;
   }).join('') : '<p class="cart-empty">Tu pedido está vacío.<br>Encuentra algo rico en el menú.</p>';
   $('[data-qty]', lines).forEach(btn => btn.addEventListener('click', () => {
     const line = cart[Number(btn.dataset.index)]; if (!line) return;
