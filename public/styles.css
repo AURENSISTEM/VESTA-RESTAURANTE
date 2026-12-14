@@ -57,3 +57,7 @@ body{background:var(--white);color:#252B26}
 .announcement{background:#101410;color:var(--ivory)}
 .menu-note{background:#F2E8D5;border-left-color:var(--champagne);color:#5F5A50}
 @media(max-width:800px){.main-nav{background:var(--botanical);border-top-color:rgba(242,232,213,.18)}.main-nav>a{color:var(--ivory)}.main-nav .cart-trigger{color:var(--ivory)}}
+
+/* Ajustes de navegación VESTA */
+.site-header{gap:18px}.header-cart{flex:none;white-space:nowrap;padding:9px 13px;border:1px solid rgba(242,232,213,.45);border-radius:2px}.button span{display:none!important}
+@media(max-width:800px){.site-header{justify-content:space-between}.header-cart{order:2;margin-left:auto}.nav-toggle{order:3}.main-nav{top:72px}.main-nav .cart-trigger{display:none}}
