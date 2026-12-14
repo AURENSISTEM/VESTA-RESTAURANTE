@@ -3,10 +3,12 @@
   "categoryId": "content/categories/pizza.json",
   "description": "Producto ilustrativo. Imagen y precio referenciales; se actualizarán con la receta y costos finales.",
   "priceCop": 29900,
+  "price30Cop": 40,
+  "price40Cop": 60,
+  "pizzaIngredients": "Pollo, champiñones, peperoni, queso , albahaca ",
   "image": "/uploads/menu-muestra.png",
   "active": true,
   "featured": false,
   "isExample": true,
   "order": 1
 }
-
