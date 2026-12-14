@@ -50,31 +50,72 @@ function renderProducts() {
   $('#empty-menu').hidden = products.length !== 0;
   $$('[data-add]', grid).forEach(button => button.addEventListener('click', () => addToCart(button.dataset.add)));
 }
+let editingProduct = null;
 function addToCart(productId) {
   const product = store.products.find(x => x.id === productId); if (!product) return;
+  if (product.categoryId === 'pizza') { openPizzaCustomizer(product); return; }
   const existing = cart.find(x => x.productId === productId);
   if (existing) existing.quantity = Math.min(30, existing.quantity + 1); else cart.push({ productId, quantity: 1, note: '' });
   persistCart(); toast(`${product.name} agregado a tu pedido`);
+}
+function openPizzaCustomizer(product) {
+  editingProduct = product;
+  const p30 = Number(product.price30Cop), p40 = Number(product.price40Cop);
+  const ingredients = String(product.pizzaIngredients || '').split(',').map(x => x.trim()).filter(Boolean);
+  $('#product-modal-title').textContent = product.name;
+  $('#product-modal-description').textContent = product.description || 'Elige el tamaño y ajusta los ingredientes a tu gusto.';
+  $('#product-note').value = '';
+  const options = $('#pizza-options');
+  options.innerHTML = `
+    <fieldset class="pizza-size-options"><legend>Tamaño de tu pizza</legend>
+      <label class="pizza-size-option"><input type="radio" name="pizza-size" value="30" ${p30 > 0 ? '' : 'disabled'}><span><strong>30 cm</strong><small>${p30 > 0 ? money(p30) : 'Precio por configurar'}</small></span></label>
+      <label class="pizza-size-option"><input type="radio" name="pizza-size" value="40" ${p40 > 0 ? '' : 'disabled'}><span><strong>40 cm</strong><small>${p40 > 0 ? money(p40) : 'Precio por configurar'}</small></span></label>
+    </fieldset>
+    <fieldset class="pizza-ingredients"><legend>Retira los ingredientes que prefieras</legend>
+      ${ingredients.length ? ingredients.map((name,i)=>`<label><input type="checkbox" value="${esc(name)}" name="remove-ingredient"><span>Sin ${esc(name)}</span></label>`).join('') : '<p class="pizza-config-note">Los ingredientes de esta pizza se configurarán desde el CMS.</p>'}
+    </fieldset>
+    ${p30 <= 0 || p40 <= 0 ? '<p class="pizza-config-note">Esta pizza aún no está disponible para pedidos: configura ambos precios en el CMS.</p>' : ''}
+    <p class="pizza-selected-price" id="pizza-selected-price">Selecciona un tamaño para ver el precio.</p>`;
+  $('#product-modal').showModal();
+  options.querySelectorAll('input[name="pizza-size"]').forEach(input=>input.addEventListener('change',()=>{
+    const price=input.value==='30'?p30:p40;
+    $('#pizza-selected-price').textContent=`Precio: ${money(price)}`;
+  }));
+}
+function addConfiguredPizza(event) {
+  event.preventDefault();
+  if (!editingProduct) return;
+  const size = $('#pizza-options input[name="pizza-size"]:checked')?.value;
+  if (!size) { toast('Selecciona un tamaño para continuar'); return; }
+  const product=editingProduct, price=Number(size==='30'?product.price30Cop:product.price40Cop);
+  if (!(price>0)) { toast('Configura el precio de este tamaño en el CMS'); return; }
+  const removed=[...$('#pizza-options').querySelectorAll('input[name="remove-ingredient"]:checked')].map(x=>x.value);
+  const note=$('#product-note').value.trim();
+  const key=[product.id,size,removed.slice().sort().join('|'),note].join('::');
+  const existing=cart.find(x=>x.key===key);
+  if(existing) existing.quantity=Math.min(30,existing.quantity+1);
+  else cart.push({productId:product.id,key,quantity:1,sizeCm:Number(size),unitPrice:price,removedIngredients:removed,note});
+  persistCart(); $('#product-modal').close(); toast(`${product.name} agregado a tu pedido`); editingProduct=null;
 }
 function renderCart() {
   const lines = $('#cart-lines');
   const resolved = cart.map(line => ({ line, product: store.products.find(p => p.id === line.productId) })).filter(x => x.product);
   cart = resolved.map(x => x.line);
   const count = cart.reduce((sum, x) => sum + x.quantity, 0); $('#cart-count').textContent = count;
-  const subtotal = resolved.reduce((sum, x) => sum + x.product.priceCop * x.line.quantity, 0);
+  const subtotal = resolved.reduce((sum, x) => sum + (Number(x.line.unitPrice) || x.product.priceCop) * x.line.quantity, 0);
   $('#cart-subtotal').textContent = money(subtotal);
   const fee = store.settings?.deliveryFeeCop;
   $('#delivery-note').textContent = fee == null ? (store.settings?.deliveryFeeNote || 'El valor del domicilio se confirma al hacer el pedido.') : `Domicilio: ${money(fee)}.`;
-  lines.innerHTML = resolved.length ? resolved.map(({ line, product }) => `<article class="cart-line"><div><h3>${esc(product.name)}</h3><small>${money(product.priceCop)} c/u</small><div class="quantity-control"><button data-qty="-1" data-id="${esc(product.id)}" aria-label="Quitar uno">−</button><span>${line.quantity}</span><button data-qty="1" data-id="${esc(product.id)}" aria-label="Agregar uno">+</button><button class="remove-line" data-remove="${esc(product.id)}">Quitar</button></div></div><span class="cart-line-price">${money(product.priceCop * line.quantity)}</span></article>`).join('') : '<p class="cart-empty">Tu pedido está vacío.<br>Encuentra algo rico en el menú.</p>';
-  $$('[data-qty]', lines).forEach(btn => btn.addEventListener('click', () => { const line = cart.find(x => x.productId === btn.dataset.id); if (!line) return; line.quantity += Number(btn.dataset.qty); if (line.quantity < 1) cart = cart.filter(x => x !== line); persistCart(); }));
-  $$('[data-remove]', lines).forEach(btn => btn.addEventListener('click', () => { cart = cart.filter(x => x.productId !== btn.dataset.remove); persistCart(); }));
+  lines.innerHTML = resolved.length ? resolved.map(({ line, product },i) => { const unit=Number(line.unitPrice)||product.priceCop; const details=[line.sizeCm?`${line.sizeCm} cm`: '',...(line.removedIngredients||[]).map(x=>`Sin ${x}`),line.note].filter(Boolean).join(' · '); return `<article class="cart-line"><div><h3>${esc(product.name)}</h3><small>${details?esc(details)+' · ':''}${money(unit)} c/u</small><div class="quantity-control"><button data-qty="-1" data-index="${i}" aria-label="Quitar uno">−</button><span>${line.quantity}</span><button data-qty="1" data-index="${i}" aria-label="Agregar uno">+</button><button class="remove-line" data-remove-index="${i}">Quitar</button></div></div><span class="cart-line-price">${money(unit * line.quantity)}</span></article>`; }).join('') : '<p class="cart-empty">Tu pedido está vacío.<br>Encuentra algo rico en el menú.</p>';
+  $$('[data-qty]', lines).forEach(btn => btn.addEventListener('click', () => { const line = cart[Number(btn.dataset.index)]; if (!line) return; line.quantity += Number(btn.dataset.qty); if (line.quantity < 1) cart = cart.filter(x => x !== line); persistCart(); }));
+  $('[data-remove-index]', lines).forEach(btn => btn.addEventListener('click', () => { cart.splice(Number(btn.dataset.removeIndex),1); persistCart(); }));
   $('#checkout-open').disabled = !cart.length; $('#checkout-open').style.opacity = cart.length ? '1' : '.55';
 }
 function openCart() { $('#overlay').hidden = false; $('#cart-drawer').classList.add('open'); $('#cart-drawer').setAttribute('aria-hidden', 'false'); document.body.classList.add('locked'); }
 function closeCart() { $('#overlay').hidden = true; $('#cart-drawer').classList.remove('open'); $('#cart-drawer').setAttribute('aria-hidden', 'true'); document.body.classList.remove('locked'); }
 function openCheckout() {
   if (!cart.length) return;
-  closeCart(); const rows = cart.map(x => { const p = store.products.find(y => y.id === x.productId); return p ? `${x.quantity} × ${p.name} — ${money(p.priceCop * x.quantity)}` : ''; }).filter(Boolean);
+  closeCart(); const rows = cart.map(x => { const p = store.products.find(y => y.id === x.productId); const price=Number(x.unitPrice)||p?.priceCop||0; const mods=[x.sizeCm?`${x.sizeCm} cm`:'',...(x.removedIngredients||[]).map(v=>`sin ${v}`),x.note].filter(Boolean).join(', '); return p ? `${x.quantity} × ${p.name}${mods?' ('+mods+')':''} — ${money(price*x.quantity)}` : ''; }).filter(Boolean);
   $('#checkout-summary').textContent = `${rows.join('\n')}\nSubtotal: ${$('#cart-subtotal').textContent}${store.settings?.deliveryFeeCop == null ? '\nDomicilio por confirmar con el restaurante.' : `\nDomicilio: ${money(store.settings.deliveryFeeCop)}`}`;
   $('#checkout-error').textContent = ''; $('#checkout-modal').showModal();
 }
@@ -83,12 +124,12 @@ async function submitCheckout(event) {
   const whatsapp = String(store.settings?.whatsapp || '').replace(/\D/g, '');
   if (!whatsapp) { error.textContent = 'VESTA aún no ha configurado su WhatsApp de pedidos.'; return; }
   const customer = { name: String(form.get('name') || '').trim(), phone: String(form.get('phone') || '').trim(), neighborhood: String(form.get('neighborhood') || '').trim(), address: String(form.get('address') || '').trim(), note: String(form.get('note') || '').trim() };
-  const items = cart.map(line => { const p = store.products.find(x => x.id === line.productId); return p ? { ...p, quantity: line.quantity } : null; }).filter(Boolean);
+  const items = cart.map(line => { const p = store.products.find(x => x.id === line.productId); return p ? { ...p, ...line, quantity: line.quantity, orderUnitPrice:Number(line.unitPrice)||p.priceCop } : null; }).filter(Boolean);
   if (!items.length) { error.textContent = 'Tu pedido está vacío. Agrega algo del menú para continuar.'; return; }
-  const subtotal = items.reduce((sum, item) => sum + item.priceCop * item.quantity, 0);
+  const subtotal = items.reduce((sum, item) => sum + item.orderUnitPrice * item.quantity, 0);
   const fee = Number(store.settings?.deliveryFeeCop);
   const hasFee = store.settings?.deliveryFeeCop !== null && store.settings?.deliveryFeeCop !== '' && Number.isFinite(fee);
-  const lines = items.map(item => `• ${item.quantity} × ${item.name} — ${money(item.priceCop * item.quantity)}${item.isExample ? ' (precio de referencia)' : ''}`);
+  const lines = items.map(item => { const mods=[item.sizeCm?`${item.sizeCm} cm`:'',...(item.removedIngredients||[]).map(v=>`sin ${v}`),item.note].filter(Boolean).join(', '); return `• ${item.quantity} × ${item.name}${mods?' ('+mods+')':''} — ${money(item.orderUnitPrice * item.quantity)}${item.isExample ? ' (precio de referencia)' : ''}`; });
   const message = [
     'Hola, VESTA. Quiero hacer este pedido:', '', ...lines, '',
     `Subtotal: ${money(subtotal)}`,
@@ -112,7 +153,7 @@ async function route() {
   const target = location.hash.slice(1); if (target && target !== 'inicio') document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' });
 }
 $('#cart-trigger').addEventListener('click', openCart); $('#cart-close').addEventListener('click', closeCart); $('#overlay').addEventListener('click', closeCart);
-$('#checkout-open').addEventListener('click', openCheckout); $('#checkout-form').addEventListener('submit', submitCheckout);
+$('#checkout-open').addEventListener('click', openCheckout); $('#checkout-form').addEventListener('submit', submitCheckout); $('#product-form').addEventListener('submit', addConfiguredPizza);
 $$('[data-close]').forEach(button => button.addEventListener('click', () => document.getElementById(button.dataset.close).close()));
 $('#nav-toggle').addEventListener('click', () => { const nav = $('#main-nav'); const open = nav.classList.toggle('open'); $('#nav-toggle').setAttribute('aria-expanded', String(open)); });
 $$('#main-nav a').forEach(link => link.addEventListener('click', () => { $('#main-nav').classList.remove('open'); $('#nav-toggle').setAttribute('aria-expanded', 'false'); }));
