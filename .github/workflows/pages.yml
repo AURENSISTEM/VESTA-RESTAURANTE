@@ -1,4 +1,4 @@
-name: Publish VESTA preview
+name: Build VESTA store data
 
 on:
   push:
@@ -6,40 +6,40 @@ on:
     paths:
       - 'content/**'
       - 'public/**'
+      - '!public/store.json'
       - 'scripts/build-static.mjs'
       - 'package.json'
-      - '.github/workflows/pages.yml'
+      - '.pages.yml'
       - 'index.html'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
-  group: pages
+  group: vesta-store-data
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build-store:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out site
+      - name: Check out VESTA
         uses: actions/checkout@v4
-      - name: Prepare static content
+      - name: Prepare Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm run build:static
-      - name: Upload site
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: public
-      - name: Deploy site
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Generate public menu data
+        run: node scripts/build-static.mjs
+      - name: Save generated data when it changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/store.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Actualizar datos públicos de la tienda"
+            git push
+          fi
 
