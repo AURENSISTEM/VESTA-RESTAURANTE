@@ -135,7 +135,7 @@ function renderCart() {
     const image=safeImage(product.image);
     return `<article class="cart-line">${image ? `<img class="cart-line-image" src="${esc(image)}" alt="${esc(product.name)}" loading="lazy">` : '<span class="cart-line-image cart-line-placeholder" aria-hidden="true">V.</span>'}<div class="cart-line-main"><h3>${esc(product.name)}</h3><small>${details?esc(details)+' · ':''}${money(unit)} c/u</small><div class="quantity-control"><button type="button" data-qty="-1" data-index="${i}" aria-label="Quitar uno">−</button><span>${line.quantity}</span><button type="button" data-qty="1" data-index="${i}" aria-label="Agregar uno" ${line.quantity >= MAX_CART_ITEM_QUANTITY ? "disabled" : ""}>+</button><button type="button" class="remove-line" data-remove-index="${i}" aria-label="Quitar una unidad de ${esc(product.name)}" title="Quitar una unidad"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5" /></svg></button></div></div><span class="cart-line-price">${money(unit * line.quantity)}</span></article>`;
   }).join('') : '<p class="cart-empty">Tu pedido está vacío.<br>Encuentra algo rico en el menú.</p>';
-  $('[data-qty]', lines).forEach(btn => btn.addEventListener('click', () => {
+  $$('[data-qty]', lines).forEach(btn => btn.addEventListener('click', () => {
     const index = Number(btn.dataset.index);
     const delta = Number(btn.dataset.qty);
     if (!Number.isInteger(index) || ![-1, 1].includes(delta)) return;
