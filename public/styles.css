@@ -19,3 +19,43 @@
 @media(max-width:800px){.hero{background-position:57% center}.site-header .brand img{max-width:178px;max-height:54px}}
 @media(max-width:540px){.hero{background-position:59% center}.menu-note{margin-top:-9px}.brand-emblem{width:min(79%,280px)}}
 
+
+
+/* VESTA · refinamiento botánico y acceso al carrito */
+.site-header .brand{background:var(--white);isolation:isolate}
+.site-header .brand img{mix-blend-mode:multiply;filter:contrast(1.06);object-fit:contain}
+.main-nav{gap:clamp(18px,2.5vw,34px)}
+.cart-trigger{gap:8px;padding:9px 13px;border:1px solid rgba(16,29,44,.22);border-radius:999px;background:var(--ivory);transition:background .2s,border-color .2s,transform .2s}
+.cart-trigger:hover{background:#e8ddc8;border-color:var(--champagne);transform:translateY(-1px)}
+.cart-trigger svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cart-trigger .cart-label{font-size:12px}
+.cart-trigger .cart-count{display:grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border-radius:50%;background:var(--navy);color:var(--ivory);font-size:10px;font-weight:700}
+.hero,.menu-section,.experience-band,.contact-section{position:relative;isolation:isolate}
+.botanical-sprig{position:absolute;z-index:0;width:clamp(105px,15vw,205px);height:auto;overflow:visible;pointer-events:none;opacity:.72}
+.sprig-stem{fill:none;stroke:var(--botanical);stroke-width:2.1;stroke-linecap:round}
+.sprig-leaf{fill:rgba(83,107,80,.14);stroke:var(--botanical);stroke-width:1.5;stroke-linejoin:round}
+.sprig-hero{right:2.5%;bottom:-24px;width:clamp(135px,19vw,245px);opacity:.42;transform:rotate(10deg);z-index:1}
+.sprig-hero .sprig-stem,.sprig-hero .sprig-leaf{stroke:var(--ivory)}
+.sprig-hero .sprig-leaf{fill:rgba(242,232,213,.10)}
+.sprig-menu{right:1.5%;top:22px;width:clamp(100px,12vw,160px);opacity:.26;transform:rotate(15deg)}
+.sprig-experience{left:2%;bottom:-46px;width:clamp(125px,17vw,210px);opacity:.34;transform:rotate(-13deg)}
+.sprig-experience .sprig-stem,.sprig-experience .sprig-leaf{stroke:var(--champagne)}
+.sprig-experience .sprig-leaf{fill:rgba(201,166,107,.12)}
+.sprig-contact{right:2%;top:-36px;width:clamp(115px,14vw,175px);opacity:.30;transform:rotate(18deg)}
+.sprig-contact .sprig-stem,.sprig-contact .sprig-leaf{stroke:var(--ivory)}
+.sprig-contact .sprig-leaf{fill:rgba(242,232,213,.10)}
+.hero-content,.hero-caption,.section-heading,.category-list,.product-grid,.menu-note,.empty-menu{position:relative;z-index:1}
+.experience-band>div{position:relative;z-index:1}
+@media(max-width:800px){
+ .main-nav{gap:13px}
+ .cart-trigger{order:0;justify-content:flex-start;align-self:flex-start;width:max-content;padding:9px 13px}
+ .sprig-hero{right:-22px;opacity:.32}
+ .sprig-menu{right:-22px;top:5px;opacity:.18}
+ .sprig-contact{right:-28px;opacity:.22}
+}
+@media(max-width:540px){
+ .site-header .brand img{mix-blend-mode:multiply}
+ .sprig-menu{width:105px;right:-24px;top:0}
+ .sprig-experience{width:125px;left:-32px;opacity:.22}
+ .sprig-contact{width:115px;right:-28px;top:-18px}
+}
