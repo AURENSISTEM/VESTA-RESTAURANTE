@@ -1,0 +1,119 @@
+media:
+  - name: productos
+    label: Fotos del menú
+    input: public/uploads/products
+    output: /uploads/products
+    extensions: [jpg, jpeg, png, webp]
+  - name: anuncios
+    label: Fotos de anuncios y promociones
+    input: public/uploads/promotions
+    output: /uploads/promotions
+    extensions: [jpg, jpeg, png, webp]
+content:
+  - name: catalogo
+    label: Menú y productos
+    type: file
+    path: src/data/catalog.json
+    format: json
+    fields:
+      - name: categories
+        label: Categorías
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{fields.name}" }
+        fields:
+          - { name: id, label: ID (sin espacios), type: string, required: true }
+          - { name: name, label: Nombre, type: string, required: true }
+          - { name: shortName, label: Nombre corto, type: string }
+          - { name: description, label: Descripción, type: text }
+          - name: image
+            label: Imagen
+            type: image
+            options: { media: productos }
+      - name: products
+        label: Productos
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{fields.name} · {fields.category}" }
+        fields:
+          - { name: id, label: ID interno, type: string, required: true }
+          - { name: slug, label: Enlace del producto, type: string, required: true }
+          - name: category
+            label: Categoría
+            type: select
+            options:
+              values:
+                - { value: tradicionales, label: Tradicionales }
+                - { value: especiales, label: Especiales }
+                - { value: autor, label: De autor }
+                - { value: bebidas, label: Bebidas }
+                - { value: adiciones, label: Adiciones }
+          - { name: name, label: Nombre, type: string, required: true }
+          - { name: description, label: Descripción, type: text }
+          - { name: ingredients, label: Ingredientes, type: text }
+          - name: image
+            label: Fotografía
+            type: image
+            options: { media: productos }
+          - { name: imageAlt, label: Texto alternativo, type: string }
+          - name: variants
+            label: Tamaños, opciones y precios
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{fields.name}" }
+            fields:
+              - { name: id, label: ID, type: string }
+              - { name: name, label: Nombre de opción, type: string, required: true }
+              - { name: price, label: Precio COP, type: number, options: { min: 0 } }
+          - { name: featured, label: Destacado, type: boolean, default: false }
+          - { name: published, label: Visible en el menú, type: boolean, default: false }
+  - name: ajustes
+    label: Contacto, horarios y promociones
+    type: file
+    path: src/config/site.json
+    format: json
+    fields:
+      - { name: phone, label: Teléfono, type: string }
+      - { name: whatsappNumber, label: WhatsApp con indicativo, type: string }
+      - { name: email, label: Correo, type: string }
+      - { name: instagramUrl, label: Instagram, type: string }
+      - { name: coverage, label: Zonas de cobertura, type: text }
+      - { name: schedule, label: Horarios, type: text }
+      - { name: deliveryFee, label: Tarifa domicilio COP (vacío si pendiente), type: number, options: { min: 0 } }
+      - name: promotion
+        label: Promoción destacada
+        type: object
+        fields:
+          - { name: title, label: Título, type: string }
+          - { name: discount, label: Texto destacado, type: string }
+          - { name: description, label: Descripción, type: text }
+          - { name: terms, label: Términos, type: text }
+      - name: popup
+        label: Anuncio emergente
+        type: object
+        fields:
+          - { name: enabled, label: Activar anuncio, type: boolean, default: false }
+          - name: type
+            label: Tipo
+            type: select
+            options:
+              values:
+                - { value: promocion, label: Promoción }
+                - { value: novedad, label: Novedad }
+                - { value: evento, label: Evento }
+          - { name: title, label: Título, type: string }
+          - { name: body, label: Mensaje, type: text }
+          - name: image
+            label: Imagen del anuncio
+            type: image
+            options: { media: anuncios }
+          - { name: imageAlt, label: Texto alternativo, type: string }
+          - { name: buttonLabel, label: Texto del botón, type: string }
+          - { name: buttonLink, label: Enlace del botón, type: string }
+          - { name: startDate, label: Inicio, type: date }
+          - { name: endDate, label: Cierre, type: date }
+          - { name: delaySeconds, label: Segundos antes de mostrar, type: number, options: { min: 1, max: 30 } }
+          - { name: frequencyDays, label: Días entre apariciones, type: number, options: { min: 1, max: 60 } }
+settings:
+  content:
+    merge: true
