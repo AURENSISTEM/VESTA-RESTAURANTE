@@ -3,10 +3,12 @@
   "categoryId": "content/categories/pastas.json",
   "description": "Producto ilustrativo. Imagen y precio referenciales; se actualizarán con la receta y costos finales.",
   "priceCop": 26900,
+  "price30Cop": 40,
+  "price40Cop": 50,
+  "pizzaIngredients": "Pollo,champiñones,queso,salsa,parmesano,albahaca ",
   "image": "/uploads/menu-muestra.png",
   "active": true,
   "featured": false,
   "isExample": true,
   "order": 1
 }
-
