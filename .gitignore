@@ -1,6 +1,5 @@
 .env
-data/store.json
+data/*.json
 node_modules/
 npm-debug.log*
 .DS_Store
-
