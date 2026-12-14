@@ -76,3 +76,11 @@ body{background:var(--white);color:#252B26}
 @media(max-width:520px){.cart-line{grid-template-columns:54px minmax(0,1fr) auto;gap:9px}.cart-line-image{width:54px;height:54px}.quantity-control{gap:8px}}
 
 .quantity-control button:disabled{opacity:.35;cursor:not-allowed;background:#f3f0ea}
+
+/* Iconografía funcional del carrito */
+.header-cart{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:54px;min-height:42px}
+.header-cart>svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.header-cart>span{display:inline-grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border-radius:50%;font-size:10px;font-weight:700}
+.quantity-control .remove-line{display:grid;place-items:center;width:32px;height:32px;padding:6px;color:var(--muted)}
+.quantity-control .remove-line svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.quantity-control .remove-line:hover{color:#9e3428;background:#f7ece8}
