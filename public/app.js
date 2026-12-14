@@ -14,7 +14,15 @@ let activeCategory = 'all';
 let cart = readCart();
 let toastTimer;
 
-function readCart() { try { return JSON.parse(localStorage.getItem('vesta-cart') || '[]').filter(x => x.productId && x.quantity > 0); } catch { return []; } }
+const MAX_CART_ITEM_QUANTITY = 30;
+function readCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('vesta-cart') || '[]');
+    if (!Array.isArray(saved)) return [];
+    return saved.filter(line => line && typeof line.productId === 'string' && line.productId.trim() && Number.isFinite(Number(line.quantity)) && Math.floor(Number(line.quantity)) > 0)
+      .map(line => ({ ...line, quantity: Math.min(MAX_CART_ITEM_QUANTITY, Math.floor(Number(line.quantity))) }));
+  } catch { return []; }
+}
 function persistCart() { try { localStorage.setItem('vesta-cart', JSON.stringify(cart)); } catch {} renderCart(); }
 function whatsappHref() { const number = String(store.settings?.whatsapp || '').replace(/\D/g, ''); return number ? `https://wa.me/${number}` : ''; }
 function setupStorefront() {
@@ -106,9 +114,21 @@ function renderCart() {
   $('#cart-subtotal').textContent = money(subtotal);
   const fee = store.settings?.deliveryFeeCop;
   $('#delivery-note').textContent = fee == null ? (store.settings?.deliveryFeeNote || 'El valor del domicilio se confirma al hacer el pedido.') : `Domicilio: ${money(fee)}.`;
-  lines.innerHTML = resolved.length ? resolved.map(({ line, product },i) => { const unit=Number(line.unitPrice)||product.priceCop; const details=[line.sizeCm?`${line.sizeCm} cm`: '',...(line.removedIngredients||[]).map(x=>`Sin ${x}`),line.note].filter(Boolean).join(' · '); return `<article class="cart-line"><div><h3>${esc(product.name)}</h3><small>${details?esc(details)+' · ':''}${money(unit)} c/u</small><div class="quantity-control"><button data-qty="-1" data-index="${i}" aria-label="Quitar uno">−</button><span>${line.quantity}</span><button data-qty="1" data-index="${i}" aria-label="Agregar uno">+</button><button class="remove-line" data-remove-index="${i}">Quitar</button></div></div><span class="cart-line-price">${money(unit * line.quantity)}</span></article>`; }).join('') : '<p class="cart-empty">Tu pedido está vacío.<br>Encuentra algo rico en el menú.</p>';
-  $$('[data-qty]', lines).forEach(btn => btn.addEventListener('click', () => { const line = cart[Number(btn.dataset.index)]; if (!line) return; line.quantity += Number(btn.dataset.qty); if (line.quantity < 1) cart = cart.filter(x => x !== line); persistCart(); }));
-  $('[data-remove-index]', lines).forEach(btn => btn.addEventListener('click', () => { cart.splice(Number(btn.dataset.removeIndex),1); persistCart(); }));
+  lines.innerHTML = resolved.length ? resolved.map(({ line, product },i) => {
+    const unit=Number(line.unitPrice)||product.priceCop;
+    const details=[line.sizeCm?`${line.sizeCm} cm`: '',...(line.removedIngredients||[]).map(x=>`Sin ${x}`),line.note].filter(Boolean).join(' · ');
+    const image=safeImage(product.image);
+    return `<article class="cart-line">${image ? `<img class="cart-line-image" src="${esc(image)}" alt="${esc(product.name)}" loading="lazy">` : '<span class="cart-line-image cart-line-placeholder" aria-hidden="true">V.</span>'}<div class="cart-line-main"><h3>${esc(product.name)}</h3><small>${details?esc(details)+' · ':''}${money(unit)} c/u</small><div class="quantity-control"><button type="button" data-qty="-1" data-index="${i}" aria-label="Quitar uno">−</button><span>${line.quantity}</span><button type="button" data-qty="1" data-index="${i}" aria-label="Agregar uno" ${line.quantity >= MAX_CART_ITEM_QUANTITY ? "disabled" : ""}>+</button><button type="button" class="remove-line" data-remove-index="${i}" aria-label="Eliminar ${esc(product.name)}" title="Eliminar producto">🗑️</button></div></div><span class="cart-line-price">${money(unit * line.quantity)}</span></article>`;
+  }).join('') : '<p class="cart-empty">Tu pedido está vacío.<br>Encuentra algo rico en el menú.</p>';
+  $('[data-qty]', lines).forEach(btn => btn.addEventListener('click', () => {
+    const line = cart[Number(btn.dataset.index)]; if (!line) return;
+    const next = line.quantity + Number(btn.dataset.qty);
+    if (next > MAX_CART_ITEM_QUANTITY) { toast(`Máximo ${MAX_CART_ITEM_QUANTITY} unidades por producto`); return; }
+    line.quantity = next;
+    if (line.quantity < 1) cart = cart.filter(x => x !== line);
+    persistCart();
+  }));
+  lines.querySelectorAll('[data-remove-index]').forEach(btn => btn.addEventListener('click', () => { const index=Number(btn.dataset.removeIndex); if (!Number.isInteger(index) || !cart[index]) return; cart.splice(index,1); persistCart(); toast('Producto eliminado del pedido'); }));
   $('#checkout-open').disabled = !cart.length; $('#checkout-open').style.opacity = cart.length ? '1' : '.55';
 }
 function openCart() { $('#overlay').hidden = false; $('#cart-drawer').classList.add('open'); $('#cart-drawer').setAttribute('aria-hidden', 'false'); document.body.classList.add('locked'); }
@@ -129,17 +149,33 @@ async function submitCheckout(event) {
   const subtotal = items.reduce((sum, item) => sum + item.orderUnitPrice * item.quantity, 0);
   const fee = Number(store.settings?.deliveryFeeCop);
   const hasFee = store.settings?.deliveryFeeCop !== null && store.settings?.deliveryFeeCop !== '' && Number.isFinite(fee);
-  const lines = items.map(item => { const mods=[item.sizeCm?`${item.sizeCm} cm`:'',...(item.removedIngredients||[]).map(v=>`sin ${v}`),item.note].filter(Boolean).join(', '); return `• ${item.quantity} × ${item.name}${mods?' ('+mods+')':''} — ${money(item.orderUnitPrice * item.quantity)}${item.isExample ? ' (precio de referencia)' : ''}`; });
+  const lines = items.map(item => {
+    const mods=[item.sizeCm?`${item.sizeCm} cm`:'',...(item.removedIngredients||[]).map(v=>`Sin ${v}`),item.note].filter(Boolean);
+    return [`${item.quantity} × ${item.name}`, ...mods.map(value=>`   · ${value}`), `   ${money(item.orderUnitPrice * item.quantity)}${item.isExample ? ' · Precio de referencia' : ''}`].join('\n');
+  });
   const message = [
-    'Hola, VESTA. Quiero hacer este pedido:', '', ...lines, '',
-    `Subtotal: ${money(subtotal)}`,
-    `Domicilio: ${hasFee ? money(fee) : 'por confirmar según ubicación'}`,
-    `Total: ${hasFee ? money(subtotal + fee) : 'por confirmar'}`, '',
-    `Nombre: ${customer.name}`, `Celular: ${customer.phone}`,
-    `Dirección: ${customer.address}${customer.neighborhood ? `, ${customer.neighborhood}` : ''}`,
-    customer.note ? `Indicaciones: ${customer.note}` : '', '',
-    items.some(item => item.isExample) ? 'Entiendo que los precios e imágenes marcados como referencia deben confirmarse con VESTA por WhatsApp.' : '',
-    'Quedo atento/a a la confirmación de disponibilidad, domicilio y valor final.'
+    '🌿 VESTA RESTAURANTE',
+    'EL PLACER DE SER',
+    '━━━━━━━━━━━━━━━━━━',
+    '🛍️  RESUMEN DEL PEDIDO',
+    '',
+    ...lines.flatMap((line,index)=>index===0?[line]:['',line]),
+    '',
+    '━━━━━━━━━━━━━━━━━━',
+    '💳  RESUMEN DE PAGO',
+    `Subtotal     ${money(subtotal)}`,
+    `Domicilio    ${hasFee ? money(fee) : 'Por confirmar'}`,
+    `TOTAL        ${hasFee ? money(subtotal + fee) : 'Por confirmar'}`,
+    '',
+    '━━━━━━━━━━━━━━━━━━',
+    '📍  DATOS DE ENTREGA',
+    `Nombre       ${customer.name}`,
+    `Celular      ${customer.phone}`,
+    `Dirección    ${customer.address}${customer.neighborhood ? `, ${customer.neighborhood}` : ''}`,
+    customer.note ? `Indicaciones  ${customer.note}` : '',
+    '',
+    items.some(item => item.isExample) ? 'ℹ️ Algunos productos tienen precios o imágenes de referencia; se confirmarán antes de aceptar el pedido.' : '',
+    'Por favor confirma disponibilidad, valor del domicilio y total final. ¡Gracias!'
   ].filter(Boolean).join('\n');
   const url = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
   const opened = window.open(url, '_blank');
