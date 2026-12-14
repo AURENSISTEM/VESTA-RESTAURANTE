@@ -74,3 +74,5 @@ body{background:var(--white);color:#252B26}
 .quantity-control .remove-line{width:32px;height:32px;border:0;border-radius:4px;background:transparent;font-size:18px;text-decoration:none;margin-left:2px;padding:0}
 .quantity-control .remove-line:hover{background:#f3eee6}
 @media(max-width:520px){.cart-line{grid-template-columns:54px minmax(0,1fr) auto;gap:9px}.cart-line-image{width:54px;height:54px}.quantity-control{gap:8px}}
+
+.quantity-control button:disabled{opacity:.35;cursor:not-allowed;background:#f3f0ea}
