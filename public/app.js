@@ -136,7 +136,7 @@ function changeCartQuantity(index, delta) {
 }
 function renderCart() {
   const lines = $('#cart-lines');
-  const resolved = cart.map(line => ({ line, product: store.products.find(p => p.id === line.productId) })).filter(x => x.product && !(x.product.isExample && x.product.categoryId === 'pizza'));
+  const resolved = cart.map(line => ({ line, product: store.products.find(p => p.id === line.productId) })).filter(x => x.product);
   const previousLength = cart.length;
   cart = resolved.map(x => x.line);
   if (cart.length !== previousLength) {
