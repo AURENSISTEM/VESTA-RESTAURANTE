@@ -58,7 +58,7 @@ content:
     filename: '{name}.json'
     operations: { delete: false }
     view:
-      fields: [name, categoryId, priceCop, active]
+      fields: [name, categoryId, price30Cop, price40Cop, active]
     fields:
       - { name: name, label: Nombre del producto, type: string, required: true }
       - name: categoryId
