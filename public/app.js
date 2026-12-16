@@ -13,6 +13,7 @@ let store = { settings: {}, categories: [], products: [], pages: [] };
 let activeCategory = 'all';
 let cart = readCart();
 let toastTimer;
+function toast(message) { const node = $('#toast'); if (!node) return; node.textContent = message; node.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => node.classList.remove('show'), 2600); }
 
 const MAX_CART_ITEM_QUANTITY = 30;
 function readCart() {
@@ -67,7 +68,7 @@ function renderProducts() {
 let editingProduct = null;
 function addToCart(productId) {
   const product = store.products.find(x => x.id === productId); if (!product) return;
-  if (product.categoryId === 'pizza') { openPizzaCustomizer(product); return; }
+  if (String(product.pizzaIngredients || '').trim()) { openPizzaCustomizer(product); return; }
   const existing = cart.find(x => x.productId === productId);
   if (existing) existing.quantity = Math.min(30, existing.quantity + 1); else cart.push({ productId, quantity: 1, note: '' });
   persistCart(); toast(`${product.name} agregado a tu pedido`);
@@ -147,6 +148,8 @@ function renderCart() {
   $('#cart-subtotal').textContent = money(subtotal);
   const fee = store.settings?.deliveryFeeCop;
   $('#delivery-note').textContent = fee == null ? (store.settings?.deliveryFeeNote || 'El valor del domicilio se confirma al hacer el pedido.') : `Domicilio: ${money(fee)}.`;
+  const hasFee = fee !== null && fee !== '' && Number.isFinite(Number(fee)) && Number(fee) >= 0;
+  const totalNode = $('#cart-total'); if (totalNode) totalNode.textContent = hasFee ? money(subtotal + Number(fee)) : 'Por confirmar';
   lines.innerHTML = resolved.length ? resolved.map(({ line, product },i) => {
     const unit=getUnitPrice(line, product);
     const details=[line.sizeCm?`${line.sizeCm} cm`: '',...(line.removedIngredients||[]).map(x=>`Sin ${x}`),line.note].filter(Boolean).join(' · ');
