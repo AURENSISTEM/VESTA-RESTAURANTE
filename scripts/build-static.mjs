@@ -22,13 +22,14 @@ async function collection(name) {
   }
   return rows;
 }
-const [settings, categories, products, pages] = await Promise.all([
-  json(path.join(content, 'settings.json'), {}), collection('categories'), collection('products'), collection('pages')
+const [settings, categories, products, pages, deliveryAreas] = await Promise.all([
+  json(path.join(content, 'settings.json'), {}), collection('categories'), collection('products'), collection('pages'), collection('delivery-areas')
 ]);
 const store = {
   settings,
   categories: categories.filter(row => row.active).sort((a,b) => a.order-b.order),
   products: products.filter(row => row.active).sort((a,b) => a.order-b.order),
+  deliveryAreas: deliveryAreas.filter(row => row.active).sort((a,b) => a.order-b.order),
   pages: pages.filter(row => row.active).sort((a,b) => a.order-b.order)
 };
 const out = path.join(root, 'public');

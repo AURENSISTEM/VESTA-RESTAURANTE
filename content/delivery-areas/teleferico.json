@@ -1,0 +1,7 @@
+{
+  "id": "teleferico",
+  "name": "Teleférico",
+  "feeCop": 12000,
+  "active": true,
+  "order": 3
+}

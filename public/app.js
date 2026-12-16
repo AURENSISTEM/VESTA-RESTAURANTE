@@ -9,7 +9,7 @@ const safeImage = value => {
   if (!/^(https:\/\/|\/assets\/|\/uploads\/|assets\/|uploads\/)/i.test(input)) return '';
   return STATIC_MODE && input.startsWith('/') ? `.${input}` : input;
 };
-let store = { settings: {}, categories: [], products: [], pages: [] };
+let store = { settings: {}, categories: [], products: [], pages: [], deliveryAreas: [] };
 let activeCategory = 'all';
 let cart = readCart();
 let toastTimer;
@@ -40,8 +40,12 @@ function setupStorefront() {
   $('#hero-eyebrow').textContent = home.eyebrow || 'VESTA · RESTAURANTE'; $('#hero-title').textContent = home.headline || 'El placer de ser.'; $('#hero-body').textContent = home.body || '';
   $('#about-eyebrow').textContent = about.eyebrow || 'NUESTRA ESENCIA'; $('#about-title').innerHTML = esc(about.headline || 'Gastronomía, sabor y experiencias.').replace(/(experiencias\.?)/gi, '<em>$1</em>'); $('#about-body').textContent = about.body || 'Una propuesta gastronómica cálida, contemporánea y cuidada en cada detalle.';
   $('#contact-eyebrow').textContent = contact.eyebrow || 'ESTAMOS PARA TI'; $('#contact-title').innerHTML = esc(contact.headline || 'Hagamos espacio para algo rico.').replace(/\n/g, '<br>'); $('#contact-body').textContent = contact.body || '';
-  $('#hours-value').textContent = store.settings?.hours || 'Consulta por WhatsApp'; $('#zones-value').textContent = store.settings?.deliveryZones || 'Consulta cobertura';
-  $('#delivery-fee-value').textContent = store.settings?.deliveryFeeCop == null ? (store.settings?.deliveryFeeNote || 'Confirma por WhatsApp según ubicación') : money(store.settings.deliveryFeeCop);
+  $('#hours-value').textContent = store.settings?.hours || 'Consulta por WhatsApp';
+  const areas=(store.deliveryAreas||[]).filter(area=>area.active!==false);
+  $('#zones-value').textContent=areas.length?areas.map(area=>area.name).join(', '):'Consulta cobertura';
+  $('#delivery-fee-value').textContent=store.settings?.deliveryFeeNote||'Tarifa según zona de entrega.';
+  const areaSelect=$('#delivery-area');
+  if(areaSelect) areaSelect.innerHTML='<option value="">Selecciona tu zona</option>'+areas.map(area=>`<option value="${esc(area.id)}">${esc(area.name)} · ${money(area.feeCop)}</option>`).join('');
   $('#address-block').hidden = !store.settings?.address; $('#address-value').textContent = store.settings?.address || '';
   const wa = whatsappHref(); for (const el of [$('#contact-whatsapp'), $('#menu-whatsapp')]) { if (wa) { el.href = el === $('#contact-whatsapp') ? `${wa}?text=${encodeURIComponent('Hola VESTA, quiero consultar sobre sus domicilios.')}` : `${wa}?text=${encodeURIComponent('Hola VESTA, quiero conocer el menú.')}`; el.target = '_blank'; el.rel = 'noreferrer'; } else { el.href = '#contacto'; if (el === $('#contact-whatsapp')) el.textContent = 'WhatsApp próximamente'; } }
   const instagram = store.settings?.instagram || ''; $('#instagram-link').href = instagram ? (instagram.startsWith('http') ? instagram : `https://instagram.com/${instagram.replace(/^@/, '')}`) : '#';
@@ -146,10 +150,11 @@ function renderCart() {
   const count = cart.reduce((sum, x) => sum + x.quantity, 0); $('#cart-count').textContent = count;
   const subtotal = resolved.reduce((sum, x) => sum + getUnitPrice(x.line, x.product) * x.line.quantity, 0);
   $('#cart-subtotal').textContent = money(subtotal);
-  const fee = store.settings?.deliveryFeeCop;
-  $('#delivery-note').textContent = fee == null ? (store.settings?.deliveryFeeNote || 'El valor del domicilio se confirma al hacer el pedido.') : `Domicilio: ${money(fee)}.`;
-  const hasFee = fee !== null && fee !== '' && Number.isFinite(Number(fee)) && Number(fee) >= 0;
-  const totalNode = $('#cart-total'); if (totalNode) totalNode.textContent = hasFee ? money(subtotal + Number(fee)) : 'Por confirmar';
+  $('#delivery-note').textContent='El domicilio se calcula al elegir tu zona.';
+  const totalNode=$('#cart-total'); if(totalNode) totalNode.textContent='Por confirmar';
+  const minimum=Math.max(0,Number(store.settings?.minimumOrderCop)||0);
+  const minimumNote=$('#minimum-order-note');
+  if(minimumNote){minimumNote.textContent=minimum?`Pedido mínimo ${money(minimum)}${subtotal<minimum?` · Te faltan ${money(minimum-subtotal)}`:''}`:'';minimumNote.hidden=!minimum;}
   lines.innerHTML = resolved.length ? resolved.map(({ line, product },i) => {
     const unit=getUnitPrice(line, product);
     const details=[line.sizeCm?`${line.sizeCm} cm`: '',...(line.removedIngredients||[]).map(x=>`Sin ${x}`),line.note].filter(Boolean).join(' · ');
@@ -171,24 +176,29 @@ function renderCart() {
 }
 function openCart() { $('#overlay').hidden = false; $('#cart-drawer').classList.add('open'); $('#cart-drawer').setAttribute('aria-hidden', 'false'); document.body.classList.add('locked'); }
 function closeCart() { $('#overlay').hidden = true; $('#cart-drawer').classList.remove('open'); $('#cart-drawer').setAttribute('aria-hidden', 'true'); document.body.classList.remove('locked'); }
-function openCheckout() {
-  if (!cart.length) return;
-  closeCart(); const rows = cart.map(x => { const p = store.products.find(y => y.id === x.productId); const price=getUnitPrice(x,p); const mods=[x.sizeCm?`${x.sizeCm} cm`:'',...(x.removedIngredients||[]).map(v=>`sin ${v}`),x.note].filter(Boolean).join(', '); return p ? `${x.quantity} × ${p.name}${mods?' ('+mods+')':''} — ${money(price*x.quantity)}` : ''; }).filter(Boolean);
-  const subtotalValue = cart.reduce((sum, line) => { const product = store.products.find(item => item.id === line.productId); return sum + (product ? getUnitPrice(line, product) * line.quantity : 0); }, 0);
-  const feeValue = store.settings?.deliveryFeeCop; const feeKnown = feeValue !== null && feeValue !== '' && Number.isFinite(Number(feeValue)) && Number(feeValue) >= 0;
-  $('#checkout-summary').textContent = `${rows.join('\n')}\nSubtotal: ${money(subtotalValue)}${feeKnown ? `\nDomicilio: ${money(feeValue)}\nTotal estimado: ${money(subtotalValue + Number(feeValue))}` : '\nDomicilio por confirmar con el restaurante.\nTotal por confirmar'}`;
-  $('#checkout-error').textContent = ''; $('#checkout-modal').showModal();
+function checkoutRows() {
+  return cart.map(line=>{const p=store.products.find(x=>x.id===line.productId);const price=p?getUnitPrice(line,p):0;const mods=[line.sizeCm?line.sizeCm+' cm':'',...(line.removedIngredients||[]).map(x=>'sin '+x),line.note].filter(Boolean).join(', ');return p?line.quantity+' × '+p.name+(mods?' ('+mods+')':'')+' — '+money(price*line.quantity):''}).filter(Boolean);
 }
+function updateCheckoutSummary(){
+  const subtotal=cart.reduce((sum,line)=>{const p=store.products.find(x=>x.id===line.productId);return sum+(p?getUnitPrice(line,p)*line.quantity:0)},0);
+  const area=(store.deliveryAreas||[]).find(x=>x.id===$('#delivery-area')?.value);
+  const minimum=Math.max(0,Number(store.settings?.minimumOrderCop)||0);
+  $('#checkout-summary').textContent=checkoutRows().join('\\n')+'\\nSubtotal: '+money(subtotal)+'\\nPedido mínimo: '+money(minimum)+(area?'\\nDomicilio ('+area.name+'): '+money(area.feeCop)+'\\nTotal estimado: '+money(subtotal+Number(area.feeCop)):'\\nSelecciona tu zona para calcular el domicilio.');
+}
+function openCheckout(){if(!cart.length)return;closeCart();$('#checkout-error').textContent='';updateCheckoutSummary();$('#checkout-modal').showModal();}
 async function submitCheckout(event) {
   event.preventDefault(); const form = new FormData(event.currentTarget); const error = $('#checkout-error'); error.textContent = '';
   const whatsapp = String(store.settings?.whatsapp || '').replace(/\D/g, '');
   if (!whatsapp) { error.textContent = 'VESTA aún no ha configurado su WhatsApp de pedidos.'; return; }
-  const customer = { name: String(form.get('name') || '').trim(), phone: String(form.get('phone') || '').trim(), neighborhood: String(form.get('neighborhood') || '').trim(), address: String(form.get('address') || '').trim(), note: String(form.get('note') || '').trim() };
+  const area=(store.deliveryAreas||[]).find(x=>x.id===String(form.get('areaId')||''));
+  if(!area){error.textContent='Selecciona tu zona o vereda de entrega.';return;}
+  const customer={name:String(form.get('name')||'').trim(),phone:String(form.get('phone')||'').trim(),neighborhood:area.name,address:String(form.get('address')||'').trim(),note:String(form.get('note')||'').trim()};
   const items = cart.map(line => { const p = store.products.find(x => x.id === line.productId); return p ? { ...p, ...line, quantity: line.quantity, orderUnitPrice:getUnitPrice(line,p) } : null; }).filter(Boolean);
   if (!items.length) { error.textContent = 'Tu pedido está vacío. Agrega algo del menú para continuar.'; return; }
-  const subtotal = items.reduce((sum, item) => sum + item.orderUnitPrice * item.quantity, 0);
-  const fee = Number(store.settings?.deliveryFeeCop);
-  const hasFee = store.settings?.deliveryFeeCop !== null && store.settings?.deliveryFeeCop !== '' && Number.isFinite(fee) && fee >= 0;
+  const subtotal=items.reduce((sum,item)=>sum+item.orderUnitPrice*item.quantity,0);
+  const minimum=Math.max(0,Number(store.settings?.minimumOrderCop)||0);
+  if(minimum&&subtotal<minimum){error.textContent='El pedido mínimo es '+money(minimum)+'. Te faltan '+money(minimum-subtotal)+'.';updateCheckoutSummary();return;}
+  const fee=Number(area.feeCop);const hasFee=Number.isFinite(fee)&&fee>=0;
   const receivedAt = new Intl.DateTimeFormat('es-CO', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Bogota' }).format(new Date());
   const orderRows = items.map(item => {
     const name = item.name.replace(' · Muestra', '');
@@ -208,14 +218,14 @@ async function submitCheckout(event) {
     '━━━━━━━━━━━━━━━━━━',
     '*RESUMEN DEL PEDIDO*',
     'Subtotal: ' + money(subtotal),
-    'Domicilio: ' + (hasFee ? money(fee) : 'por confirmar según ubicación'),
-    'TOTAL: ' + (hasFee ? money(subtotal + fee) : 'por confirmar'),
+    'Zona: ' + customer.neighborhood,
+    'Domicilio: ' + money(fee),
+    'TOTAL: ' + money(subtotal + fee),
     '',
     '━━━━━━━━━━━━━━━━━━',
     '*DATOS DEL CLIENTE Y ENTREGA*',
     'Nombre: ' + customer.name,
     'Celular: ' + customer.phone,
-    'Sector / vereda / conjunto: ' + customer.neighborhood,
     'Dirección: ' + customer.address,
     customer.note ? 'Indicaciones de entrega: ' + customer.note : '',
     items.some(item => item.isExample) ? 'Los valores marcados como referencia son ilustrativos y se confirman con VESTA.' : '',
@@ -233,7 +243,7 @@ async function route() {
   const target = location.hash.slice(1); if (target && target !== 'inicio') document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' });
 }
 $('#cart-trigger').addEventListener('click', openCart); $('#cart-close').addEventListener('click', closeCart); $('#overlay').addEventListener('click', closeCart);
-$('#checkout-open').addEventListener('click', openCheckout); $('#checkout-form').addEventListener('submit', submitCheckout); $('#product-form').addEventListener('submit', addConfiguredPizza);
+$('#checkout-open').addEventListener('click', openCheckout); $('#checkout-form').addEventListener('submit', submitCheckout); $('#delivery-area').addEventListener('change', updateCheckoutSummary); $('#product-form').addEventListener('submit', addConfiguredPizza);
 $$('[data-close]').forEach(button => button.addEventListener('click', () => document.getElementById(button.dataset.close).close()));
 $('#nav-toggle').addEventListener('click', () => { const nav = $('#main-nav'); const open = nav.classList.toggle('open'); $('#nav-toggle').setAttribute('aria-expanded', String(open)); });
 $$('#main-nav a').forEach(link => link.addEventListener('click', () => { $('#main-nav').classList.remove('open'); $('#nav-toggle').setAttribute('aria-expanded', 'false'); }));

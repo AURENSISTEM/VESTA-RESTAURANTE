@@ -6,10 +6,9 @@
   "instagram": "",
   "address": "",
   "hours": "",
-  "deliveryZones": "Mesa de los Santos, Santander",
-  "deliveryFeeNote": "El costo del domicilio depende de la ubicación. Confirma el valor por WhatsApp.",
+  "deliveryFeeNote": "La tarifa se calcula según la zona de entrega seleccionada.",
   "deliveryFeeCop": null,
-  "minimumOrderCop": null,
+  "minimumOrderCop": 35000,
   "announcement": "VESTA A TU MESA · Pedidos por WhatsApp",
   "currency": "COP",
   "colors": {
