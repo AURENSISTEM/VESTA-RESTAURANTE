@@ -1,7 +1,6 @@
 {
-  "name": "Pizza",
-  "description": "",
+  "name": "Pizzas tradicionales",
+  "description": "Nuestras pizzas clásicas.",
   "active": true,
   "order": 1
 }
-
