@@ -167,3 +167,8 @@ body{background:var(--white);color:#252B26}
 @media(max-width:800px){.site-header{height:82px;gap:8px;padding:0 16px}.site-header .brand{height:68px}.site-header .brand img{width:clamp(122px,37vw,172px);max-width:172px;max-height:none}.main-nav{top:82px}.header-cart{order:2;margin-left:auto}.nav-toggle{order:3}.category-list{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scroll-snap-type:x proximity;padding-bottom:8px}.category-pill{flex:none;scroll-snap-align:start}}
 @media(max-width:420px){.site-header{gap:5px;padding:0 12px}.site-header .brand img{width:clamp(112px,37vw,145px)}.header-cart{width:42px;height:42px;min-width:42px;min-height:42px;padding:8px}.nav-toggle{padding:7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+
+/* Cabecera móvil: lockup completo y legible */
+@media(max-width:800px){.site-header{height:clamp(76px,18.7vw,100px)}.site-header .brand{height:calc(100% - 10px)}.site-header .brand img{width:clamp(132px,41vw,220px);max-width:min(52vw,220px)}.main-nav{top:clamp(76px,18.7vw,100px)}}
+@media(max-width:420px){.site-header{height:76px}.site-header .brand{height:66px}.site-header .brand img{width:clamp(132px,41vw,160px);max-width:160px}.main-nav{top:76px}}
