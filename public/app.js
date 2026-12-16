@@ -183,7 +183,7 @@ function updateCheckoutSummary(){
   const subtotal=cart.reduce((sum,line)=>{const p=store.products.find(x=>x.id===line.productId);return sum+(p?getUnitPrice(line,p)*line.quantity:0)},0);
   const area=(store.deliveryAreas||[]).find(x=>x.id===$('#delivery-area')?.value);
   const minimum=Math.max(0,Number(store.settings?.minimumOrderCop)||0);
-  $('#checkout-summary').textContent=checkoutRows().join('\\n')+'\\nSubtotal: '+money(subtotal)+'\\nPedido mínimo: '+money(minimum)+(area?'\\nDomicilio ('+area.name+'): '+money(area.feeCop)+'\\nTotal estimado: '+money(subtotal+Number(area.feeCop)):'\\nSelecciona tu zona para calcular el domicilio.');
+  $('#checkout-summary').textContent=checkoutRows().join('\n')+'\nSubtotal: '+money(subtotal)+'\nPedido mínimo: '+money(minimum)+(area?'\nDomicilio ('+area.name+'): '+money(area.feeCop)+'\nTotal estimado: '+money(subtotal+Number(area.feeCop)):'\nSelecciona tu zona para calcular el domicilio.');
 }
 function openCheckout(){if(!cart.length)return;closeCart();$('#checkout-error').textContent='';updateCheckoutSummary();$('#checkout-modal').showModal();}
 async function submitCheckout(event) {
