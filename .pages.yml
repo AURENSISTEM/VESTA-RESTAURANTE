@@ -71,6 +71,7 @@ content:
       - { name: price30Cop, label: Pizza 30 cm (COP), type: number }
       - { name: price40Cop, label: Pizza 40 cm (COP), type: number }
       - { name: pizzaIngredients, label: Ingredientes de pizza (separados por comas), type: text }
+      - { name: extraIngredients, label: Ingredientes extra (separados por comas), type: text }
       - { name: image, label: Fotografía, type: image }
       - { name: active, label: Disponible para pedir, type: boolean }
       - { name: featured, label: Destacado, type: boolean }
