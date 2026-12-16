@@ -174,7 +174,9 @@ function closeCart() { $('#overlay').hidden = true; $('#cart-drawer').classList.
 function openCheckout() {
   if (!cart.length) return;
   closeCart(); const rows = cart.map(x => { const p = store.products.find(y => y.id === x.productId); const price=getUnitPrice(x,p); const mods=[x.sizeCm?`${x.sizeCm} cm`:'',...(x.removedIngredients||[]).map(v=>`sin ${v}`),x.note].filter(Boolean).join(', '); return p ? `${x.quantity} × ${p.name}${mods?' ('+mods+')':''} — ${money(price*x.quantity)}` : ''; }).filter(Boolean);
-  $('#checkout-summary').textContent = `${rows.join('\n')}\nSubtotal: ${$('#cart-subtotal').textContent}${store.settings?.deliveryFeeCop == null ? '\nDomicilio por confirmar con el restaurante.' : `\nDomicilio: ${money(store.settings.deliveryFeeCop)}`}`;
+  const subtotalValue = cart.reduce((sum, line) => { const product = store.products.find(item => item.id === line.productId); return sum + (product ? getUnitPrice(line, product) * line.quantity : 0); }, 0);
+  const feeValue = store.settings?.deliveryFeeCop; const feeKnown = feeValue !== null && feeValue !== '' && Number.isFinite(Number(feeValue)) && Number(feeValue) >= 0;
+  $('#checkout-summary').textContent = `${rows.join('\\n')}\\nSubtotal: ${money(subtotalValue)}${feeKnown ? `\\nDomicilio: ${money(feeValue)}\\nTotal estimado: ${money(subtotalValue + Number(feeValue))}` : '\\nDomicilio por confirmar con el restaurante.\\nTotal por confirmar'}`;
   $('#checkout-error').textContent = ''; $('#checkout-modal').showModal();
 }
 async function submitCheckout(event) {
