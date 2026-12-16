@@ -1,12 +1,14 @@
 {
-  "name": "Sushi VESTA · Muestra",
+  "name": "Pizza semanal · Muestra",
   "categoryId": "content/categories/sushi.json",
-  "description": "Producto ilustrativo. Imagen y precio referenciales; se actualizarán con la receta y costos finales.",
-  "priceCop": 34900,
+  "description": "Producto de ejemplo para la categoría semanal. Actívalo cuando esté definida la receta.",
+  "priceCop": 29900,
+  "price30Cop": 29900,
+  "price40Cop": 39900,
+  "pizzaIngredients": "Ingredientes de temporada",
   "image": "/uploads/menu-muestra.png",
-  "active": true,
+  "active": false,
   "featured": false,
   "isExample": true,
   "order": 1
 }
-
