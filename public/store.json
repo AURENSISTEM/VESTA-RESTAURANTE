@@ -7,10 +7,9 @@
     "instagram": "",
     "address": "",
     "hours": "",
-    "deliveryZones": "Mesa de los Santos, Santander",
-    "deliveryFeeNote": "El costo del domicilio depende de la ubicación. Confirma el valor por WhatsApp.",
+    "deliveryFeeNote": "La tarifa se calcula según la zona de entrega seleccionada.",
     "deliveryFeeCop": null,
-    "minimumOrderCop": null,
+    "minimumOrderCop": 35000,
     "announcement": "VESTA A TU MESA · Pedidos por WhatsApp",
     "currency": "COP",
     "colors": {
@@ -82,6 +81,106 @@
       "isExample": true,
       "order": 1,
       "id": "pizza-muestra"
+    }
+  ],
+  "deliveryAreas": [
+    {
+      "id": "acuarela",
+      "name": "Acuarela",
+      "feeCop": 9000,
+      "active": true,
+      "order": 1
+    },
+    {
+      "id": "tabacal",
+      "name": "Tabacal",
+      "feeCop": 12000,
+      "active": true,
+      "order": 2
+    },
+    {
+      "id": "teleferico",
+      "name": "Teleférico",
+      "feeCop": 12000,
+      "active": true,
+      "order": 3
+    },
+    {
+      "id": "la-fuente",
+      "name": "La Fuente",
+      "feeCop": 5000,
+      "active": true,
+      "order": 4
+    },
+    {
+      "id": "la-loma",
+      "name": "La Loma",
+      "feeCop": 9000,
+      "active": true,
+      "order": 5
+    },
+    {
+      "id": "las-tapias",
+      "name": "Las Tapias",
+      "feeCop": 9000,
+      "active": true,
+      "order": 6
+    },
+    {
+      "id": "rosa-blanca",
+      "name": "Rosa Blanca",
+      "feeCop": 10000,
+      "active": true,
+      "order": 7
+    },
+    {
+      "id": "los-santos",
+      "name": "Los Santos",
+      "feeCop": 19000,
+      "active": true,
+      "order": 8
+    },
+    {
+      "id": "altamira",
+      "name": "Altamira",
+      "feeCop": 12000,
+      "active": true,
+      "order": 9
+    },
+    {
+      "id": "la-punta",
+      "name": "La Punta",
+      "feeCop": 15000,
+      "active": true,
+      "order": 10
+    },
+    {
+      "id": "guayabal",
+      "name": "Guayabal",
+      "feeCop": 12000,
+      "active": true,
+      "order": 11
+    },
+    {
+      "id": "la-esperanza",
+      "name": "La Esperanza",
+      "feeCop": 12000,
+      "active": true,
+      "order": 12
+    },
+    {
+      "id": "el-roble",
+      "name": "El Roble",
+      "feeCop": 10000,
+      "active": true,
+      "order": 13
+    },
+    {
+      "id": "linderos",
+      "name": "Linderos",
+      "feeCop": 5000,
+      "active": true,
+      "order": 14
     }
   ],
   "pages": [
