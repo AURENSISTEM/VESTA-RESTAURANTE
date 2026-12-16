@@ -24,36 +24,43 @@
   },
   "categories": [
     {
-      "name": "Pizza",
+      "name": "Pizzas tradicionales",
       "description": "",
       "active": true,
       "order": 1,
       "id": "pizza"
     },
     {
-      "name": "Pizza Tradicionales ",
+      "name": "Pizzas de la casa",
       "description": "",
       "active": true,
       "order": 2,
       "id": "pastas"
     },
     {
-      "name": "Sushi",
+      "name": "Pizza semanal",
       "description": "",
       "active": true,
       "order": 3,
       "id": "sushi"
+    },
+    {
+      "name": "Bebidas y adicionales",
+      "description": "Acompañamientos y bebidas VESTA.",
+      "active": true,
+      "order": 4,
+      "id": "bebidas-adicionales"
     }
   ],
   "products": [
     {
-      "name": "Pasta VESTA · Muestra",
+      "name": "Pizza de la casa · Muestra",
       "categoryId": "pastas",
-      "description": "Producto ilustrativo. Imagen y precio referenciales; se actualizarán con la receta y costos finales.",
+      "description": "Pizza ilustrativa. Imagen y precio de referencia; confirma los valores por WhatsApp.",
       "priceCop": 26900,
-      "price30Cop": 40,
-      "price40Cop": 50,
-      "pizzaIngredients": "Pollo,champiñones,queso,salsa,parmesano,albahaca ",
+      "price30Cop": 26900,
+      "price40Cop": 36900,
+      "pizzaIngredients": "Pollo, champiñones, queso, salsa, parmesano, albahaca",
       "image": "/uploads/menu-muestra.png",
       "active": true,
       "featured": false,
@@ -62,31 +69,19 @@
       "id": "pasta-muestra"
     },
     {
-      "name": "Pizza de la casa · Muestra",
+      "name": "Pizza tradicional · Muestra",
       "categoryId": "pizza",
-      "description": "Producto ilustrativo. Imagen y precio referenciales; se actualizarán con la receta y costos finales.",
+      "description": "Pizza ilustrativa. Imagen y precio de referencia; confirma los valores por WhatsApp.",
       "priceCop": 29900,
-      "price30Cop": 40,
-      "price40Cop": 60,
-      "pizzaIngredients": "Pollo, champiñones, peperoni, queso , albahaca ",
+      "price30Cop": 29900,
+      "price40Cop": 39900,
+      "pizzaIngredients": "Queso, salsa de tomate, albahaca",
       "image": "/uploads/menu-muestra.png",
       "active": true,
       "featured": false,
       "isExample": true,
       "order": 1,
       "id": "pizza-muestra"
-    },
-    {
-      "name": "Sushi VESTA · Muestra",
-      "categoryId": "sushi",
-      "description": "Producto ilustrativo. Imagen y precio referenciales; se actualizarán con la receta y costos finales.",
-      "priceCop": 34900,
-      "image": "/uploads/menu-muestra.png",
-      "active": true,
-      "featured": false,
-      "isExample": true,
-      "order": 1,
-      "id": "sushi-muestra"
     }
   ],
   "pages": [
@@ -110,12 +105,13 @@
     },
     {
       "id": "nosotros",
-      "title": "Nosotros",
-      "eyebrow": "NOSOTROS",
-      "headline": "Gastronomía, sabor y experiencias.",
-      "body": "VESTA nace para disfrutar los buenos momentos alrededor de la mesa. Una propuesta gastronómica cálida, contemporánea y cuidada en cada detalle.",
+      "title": "Nuestra esencia",
+      "eyebrow": "NUESTRA ESENCIA",
+      "headline": "Gastronomía, naturaleza y experiencias.",
+      "body": "VESTA nace para disfrutar los buenos momentos alrededor de la mesa. Una marca cálida, contemporánea y conectada con la naturaleza.",
       "active": true,
       "order": 999
     }
   ]
 }
+
