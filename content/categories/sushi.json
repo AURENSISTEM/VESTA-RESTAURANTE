@@ -1,7 +1,6 @@
 {
-  "name": "Sushi",
-  "description": "",
+  "name": "Pizza semanal",
+  "description": "Una receta especial que cambia cada semana.",
   "active": true,
   "order": 3
 }
-
