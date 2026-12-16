@@ -25,28 +25,28 @@
   "categories": [
     {
       "name": "Pizzas tradicionales",
-      "description": "",
+      "description": "Nuestras pizzas clásicas.",
       "active": true,
       "order": 1,
       "id": "pizza"
     },
     {
       "name": "Pizzas de la casa",
-      "description": "",
+      "description": "Creaciones propias de VESTA.",
       "active": true,
       "order": 2,
       "id": "pastas"
     },
     {
       "name": "Pizza semanal",
-      "description": "",
+      "description": "Una receta especial que cambia cada semana.",
       "active": true,
       "order": 3,
       "id": "sushi"
     },
     {
       "name": "Bebidas y adicionales",
-      "description": "Acompañamientos y bebidas VESTA.",
+      "description": "Bebidas y acompañamientos para completar tu pedido.",
       "active": true,
       "order": 4,
       "id": "bebidas-adicionales"
@@ -105,13 +105,12 @@
     },
     {
       "id": "nosotros",
-      "title": "Nuestra esencia",
-      "eyebrow": "NUESTRA ESENCIA",
-      "headline": "Gastronomía, naturaleza y experiencias.",
-      "body": "VESTA nace para disfrutar los buenos momentos alrededor de la mesa. Una marca cálida, contemporánea y conectada con la naturaleza.",
+      "title": "Nosotros",
+      "eyebrow": "NOSOTROS",
+      "headline": "Gastronomía, sabor y experiencias.",
+      "body": "VESTA nace para disfrutar los buenos momentos alrededor de la mesa. Una propuesta gastronómica cálida, contemporánea y cuidada en cada detalle.",
       "active": true,
       "order": 999
     }
   ]
 }
-
