@@ -10,7 +10,7 @@
   "deliveryFeeNote": "El costo del domicilio depende de la ubicación. Confirma el valor por WhatsApp.",
   "deliveryFeeCop": null,
   "minimumOrderCop": null,
-  "announcement": "MENÚ DE REFERENCIA · Confirma precios, disponibilidad y domicilio directamente por WhatsApp.",
+  "announcement": "VESTA A TU MESA · Pedidos por WhatsApp",
   "currency": "COP",
   "colors": {
     "navy": "#101D2C",
@@ -21,4 +21,3 @@
     "charcoal": "#252525"
   }
 }
-

@@ -58,8 +58,8 @@ function renderProducts() {
   const grid = $('#product-grid'); grid.innerHTML = products.map(product => {
     const category = store.categories.find(c => c.id === product.categoryId);
     const image = safeImage(product.image);
-    const dishClass = image.endsWith('/uploads/menu-muestra.png') ? `dish-${esc(product.categoryId)}` : '';
-    return `<article class="product-card"><div class="product-image">${product.isExample ? '<span class="sample-badge">PRECIO DE REFERENCIA</span>' : ''}${image ? `<img class="${dishClass}" loading="lazy" src="${esc(image)}" alt="${esc(product.name)}">` : `<span aria-hidden="true">V.</span>`}</div><div class="product-info"><span class="product-category">${esc(category?.name || 'VESTA')}</span><h3>${esc(product.name)}</h3><p>${esc(product.description || 'Una creación para disfrutar en VESTA.')}</p><div class="product-bottom"><span class="product-price">${product.isExample ? 'Desde · ' : ''}${money(product.priceCop)}</span><button class="add-button" data-add="${esc(product.id)}" aria-label="Agregar ${esc(product.name)} al pedido">+</button></div></div></article>`;
+    const dishClass = image.endsWith('/uploads/menu-muestra-optimized.jpg') ? `dish-${esc(product.categoryId)}` : '';
+    return `<article class="product-card"><div class="product-image">${product.isExample ? '<span class="sample-badge">PRECIO DE REFERENCIA</span>' : ''}${image ? `<img class="${dishClass}" loading="lazy" decoding="async" src="${esc(image)}" alt="${esc(product.name)}">` : `<span aria-hidden="true">V.</span>`}</div><div class="product-info"><span class="product-category">${esc(category?.name || 'VESTA')}</span><h3>${esc(product.name)}</h3><p>${esc(product.description || 'Una creación para disfrutar en VESTA.')}</p><div class="product-bottom"><span class="product-price">${product.isExample ? 'Desde · ' : ''}${money(product.priceCop)}</span><button class="add-button" data-add="${esc(product.id)}" aria-label="Agregar ${esc(product.name)} al pedido">+</button></div></div></article>`;
   }).join('');
   $('#menu-note').hidden = !products.some(product => product.isExample);
   $('#empty-menu').hidden = products.length !== 0;
@@ -188,42 +188,46 @@ async function submitCheckout(event) {
   if (!items.length) { error.textContent = 'Tu pedido está vacío. Agrega algo del menú para continuar.'; return; }
   const subtotal = items.reduce((sum, item) => sum + item.orderUnitPrice * item.quantity, 0);
   const fee = Number(store.settings?.deliveryFeeCop);
-  const hasFee = store.settings?.deliveryFeeCop !== null && store.settings?.deliveryFeeCop !== '' && Number.isFinite(fee);
-  const lines = items.map(item => {
-    const mods=[item.sizeCm?`${item.sizeCm} cm`:'',...(item.removedIngredients||[]).map(v=>`Sin ${v}`),item.note].filter(Boolean);
-    return [`${item.quantity} × ${item.name}`, ...mods.map(value=>`   · ${value}`), `   ${money(item.orderUnitPrice * item.quantity)}${item.isExample ? ' · Precio de referencia' : ''}`].join('\n');
+  const hasFee = store.settings?.deliveryFeeCop !== null && store.settings?.deliveryFeeCop !== '' && Number.isFinite(fee) && fee >= 0;
+  const receivedAt = new Intl.DateTimeFormat('es-CO', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Bogota' }).format(new Date());
+  const orderRows = items.map(item => {
+    const name = item.name.replace(' · Muestra', '');
+    const details = [item.sizeCm ? 'Tamaño: ' + item.sizeCm + ' cm' : '', ...(item.removedIngredients || []).map(value => 'Sin ' + value), item.note ? 'Nota: ' + item.note : ''].filter(Boolean);
+    const amountLabel = item.isExample ? 'Valor de referencia: ' : 'Valor: ';
+    return ['• ' + item.quantity + ' × ' + name, ...details.map(value => '  · ' + value), '  ' + amountLabel + money(item.orderUnitPrice * item.quantity)].join('\n');
   });
   const message = [
-    '🌿 VESTA RESTAURANTE',
-    'EL PLACER DE SER',
+    '🌿 *VESTA RESTAURANTE*',
+    '*NUEVO PEDIDO A DOMICILIO*',
+    'Recibido: ' + receivedAt,
     '━━━━━━━━━━━━━━━━━━',
-    '🛍️  RESUMEN DEL PEDIDO',
+    '*PRODUCTOS*',
     '',
-    ...lines.flatMap((line,index)=>index===0?[line]:['',line]),
-    '',
-    '━━━━━━━━━━━━━━━━━━',
-    '💳  RESUMEN DE PAGO',
-    `Subtotal     ${money(subtotal)}`,
-    `Domicilio    ${hasFee ? money(fee) : 'Por confirmar'}`,
-    `TOTAL        ${hasFee ? money(subtotal + fee) : 'Por confirmar'}`,
+    ...orderRows.flatMap((row, index) => index === 0 ? [row] : ['', row]),
     '',
     '━━━━━━━━━━━━━━━━━━',
-    '📍  DATOS DE ENTREGA',
-    `Nombre       ${customer.name}`,
-    `Celular      ${customer.phone}`,
-    `Dirección    ${customer.address}${customer.neighborhood ? `, ${customer.neighborhood}` : ''}`,
-    customer.note ? `Indicaciones  ${customer.note}` : '',
+    '*RESUMEN DEL PEDIDO*',
+    'Subtotal: ' + money(subtotal),
+    'Domicilio: ' + (hasFee ? money(fee) : 'por confirmar según ubicación'),
+    'TOTAL: ' + (hasFee ? money(subtotal + fee) : 'por confirmar'),
     '',
-    items.some(item => item.isExample) ? 'ℹ️ Algunos productos tienen precios o imágenes de referencia; se confirmarán antes de aceptar el pedido.' : '',
-    'Por favor confirma disponibilidad, valor del domicilio y total final. ¡Gracias!'
+    '━━━━━━━━━━━━━━━━━━',
+    '*DATOS DEL CLIENTE Y ENTREGA*',
+    'Nombre: ' + customer.name,
+    'Celular: ' + customer.phone,
+    'Sector / vereda / conjunto: ' + customer.neighborhood,
+    'Dirección: ' + customer.address,
+    customer.note ? 'Indicaciones de entrega: ' + customer.note : '',
+    items.some(item => item.isExample) ? 'Los valores marcados como referencia son ilustrativos y se confirman con VESTA.' : '',
+    '',
+    'Quedo atento/a a la confirmación de disponibilidad, domicilio y total final. ¡Gracias!'
   ].filter(Boolean).join('\n');
-  const url = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
+  const url = 'https://wa.me/' + whatsapp + '?text=' + encodeURIComponent(message);
   const opened = window.open(url, '_blank');
   if (!opened) { error.textContent = 'Tu navegador bloqueó WhatsApp. Permite la ventana emergente o abre WhatsApp desde el enlace de contacto.'; return; }
   opened.opener = null;
   $('#checkout-modal').close(); toast('Tu pedido quedó listo para enviar por WhatsApp.');
 }
-
 async function route() {
   if (location.hash.startsWith('#admin')) { window.location.replace(PAGES_CMS_URL); return; }
   const target = location.hash.slice(1); if (target && target !== 'inicio') document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' });
