@@ -72,8 +72,12 @@ $('#promo-close').addEventListener('click',dismissPromo);
 $('#promo-action').addEventListener('click',()=>{const target=$('#promo-action').dataset.category;if(!target||!store.categories.some(item=>item.id===target))return;dismissPromo();activeCategory=target;renderCategories();renderProducts();$('#menu').scrollIntoView({behavior:'smooth'});});
 function renderCategories() {
   const root = $('#category-list');
-  root.innerHTML = `<button class="category-pill ${activeCategory === 'all' ? 'active' : ''}" data-category="all">Todo</button>` + store.categories.map(c => `<button class="category-pill ${activeCategory === c.id ? 'active' : ''}" data-category="${esc(c.id)}">${esc(c.name)}</button>`).join('');
-  $$('.category-pill', root).forEach(button => button.addEventListener('click', () => { activeCategory = button.dataset.category; renderCategories(); renderProducts(); }));
+  root.setAttribute('role', 'group');
+  root.setAttribute('aria-label', 'Filtrar el menú por categoría');
+  if (activeCategory !== 'all' && !store.categories.some(category => category.id === activeCategory)) activeCategory = 'all';
+  const button = (id, label) => `<button type="button" class="category-pill ${activeCategory === id ? 'active' : ''}" data-category="${esc(id)}" aria-pressed="${activeCategory === id}">${esc(label)}</button>`;
+  root.innerHTML = button('all', 'Todo') + store.categories.map(category => button(category.id, category.name)).join('');
+  $('.category-pill', root).forEach(control => control.addEventListener('click', () => { activeCategory = control.dataset.category; renderCategories(); renderProducts(); }));
 }
 function renderProducts() {
   const products = store.products.filter(p => activeCategory === 'all' || p.categoryId === activeCategory);
