@@ -31,13 +31,6 @@
   "categories": [
     {
       "active": true,
-      "name": "BEBIDAS Y ADICIONALES ",
-      "description": "Bebidas y acompañamientos para completar tu pedido.",
-      "order": 1,
-      "id": "bebidas-adicionales"
-    },
-    {
-      "active": true,
       "name": "PIZZAS TRADICIONALES ",
       "description": "Nuestras pizzas clásicas.",
       "order": 2,
@@ -77,6 +70,13 @@
       "order": 7,
       "id": "cervezas",
       "active": true
+    },
+    {
+      "active": true,
+      "name": "Adicionales",
+      "description": "Acompañamientos y productos adicionales para complementar tu pedido.",
+      "order": 8,
+      "id": "bebidas-adicionales"
     }
   ],
   "products": [
@@ -134,7 +134,7 @@
       "isExample": false,
       "id": "agua-cristal-sin-gas-600-ml",
       "order": 999,
-      "categoryId": "bebidas-adicionales",
+      "categoryId": "gaseosas-aguas-y-bebidas",
       "priceCop": 5000,
       "productType": "drink_or_extra"
     },
@@ -147,7 +147,7 @@
       "isExample": false,
       "id": "aguila-original-269-ml",
       "order": 999,
-      "categoryId": "bebidas-adicionales",
+      "categoryId": "cervezas",
       "priceCop": 5500,
       "productType": "drink_or_extra"
     },
@@ -173,7 +173,7 @@
       "isExample": false,
       "id": "coca-cola-personal-300-ml-1",
       "order": 999,
-      "categoryId": "bebidas-adicionales",
+      "categoryId": "gaseosas-aguas-y-bebidas",
       "priceCop": 5000,
       "productType": "drink_or_extra"
     },
@@ -186,7 +186,7 @@
       "isExample": false,
       "id": "coca-cola-personal-300-ml",
       "order": 999,
-      "categoryId": "bebidas-adicionales",
+      "categoryId": "gaseosas-aguas-y-bebidas",
       "priceCop": 5000,
       "productType": "drink_or_extra"
     },
@@ -199,7 +199,7 @@
       "isExample": false,
       "id": "coca-cola-zero-1-75-l",
       "order": 999,
-      "categoryId": "bebidas-adicionales",
+      "categoryId": "gaseosas-aguas-y-bebidas",
       "priceCop": 10500,
       "productType": "drink_or_extra"
     },
@@ -212,7 +212,7 @@
       "isExample": false,
       "id": "corona-extra-330-ml",
       "order": 999,
-      "categoryId": "bebidas-adicionales",
+      "categoryId": "cervezas",
       "priceCop": 8000,
       "productType": "drink_or_extra"
     },
@@ -225,7 +225,7 @@
       "isExample": false,
       "id": "h2oh-limonata-600-ml",
       "order": 999,
-      "categoryId": "bebidas-adicionales",
+      "categoryId": "gaseosas-aguas-y-bebidas",
       "priceCop": 5000,
       "productType": "drink_or_extra"
     },
@@ -277,7 +277,7 @@
       "isExample": false,
       "id": "seven-up-400-ml",
       "order": 999,
-      "categoryId": "bebidas-adicionales",
+      "categoryId": "gaseosas-aguas-y-bebidas",
       "priceCop": 5000,
       "productType": "drink_or_extra"
     },
@@ -290,7 +290,7 @@
       "isExample": false,
       "id": "soda-bretana-300-ml",
       "order": 999,
-      "categoryId": "bebidas-adicionales",
+      "categoryId": "gaseosas-aguas-y-bebidas",
       "priceCop": 5000,
       "productType": "drink_or_extra"
     }
