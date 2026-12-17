@@ -105,6 +105,19 @@
       "productType": "drink_or_extra"
     },
     {
+      "name": "Agua Cristal sin gas 600 ml",
+      "description": "Agua Cristal sin gas en botella de 600 ml.",
+      "image": "/uploads/agua-cristal-sin-gas-600ml.png",
+      "active": true,
+      "featured": false,
+      "isExample": false,
+      "id": "agua-cristal-sin-gas-600-ml",
+      "order": 999,
+      "categoryId": "bebidas-adicionales",
+      "priceCop": 5000,
+      "productType": "drink_or_extra"
+    },
+    {
       "name": "Coca-Cola Original 1.75 L",
       "description": "Gaseosa sabor original, presentación familiar de 1.75 L.",
       "image": "/uploads/coca-cola-original-175l.png",
@@ -157,6 +170,19 @@
       "productType": "drink_or_extra"
     },
     {
+      "name": "H2OH Limonata 600 ml",
+      "description": "Bebida H2OH Limonata saborizada, presentación de 600 ml.",
+      "image": "/uploads/h2oh-limonata-600ml.png",
+      "active": true,
+      "featured": false,
+      "isExample": false,
+      "id": "h2oh-limonata-600-ml",
+      "order": 999,
+      "categoryId": "bebidas-adicionales",
+      "priceCop": 5000,
+      "productType": "drink_or_extra"
+    },
+    {
       "name": "Los Ríos Rose ",
       "description": "Rosado delicado, fresco y de notas frutales. Excelente para pizzas de pollo, jamón, vegetales y quesos suaves.",
       "image": "/uploads/CDBCD7DC-F311-40B1-8283-D700D396ED4E.png",
@@ -193,6 +219,19 @@
       "order": 999,
       "categoryId": "bebidas-adicionales",
       "priceCop": 29500,
+      "productType": "drink_or_extra"
+    },
+    {
+      "name": "Seven Up 400 ml",
+      "description": "Gaseosa Seven Up sabor lima-limón, botella de 400 ml.",
+      "image": "/uploads/seven-up-400ml.png",
+      "active": true,
+      "featured": false,
+      "isExample": false,
+      "id": "seven-up-400-ml",
+      "order": 999,
+      "categoryId": "bebidas-adicionales",
+      "priceCop": 5000,
       "productType": "drink_or_extra"
     }
   ],
