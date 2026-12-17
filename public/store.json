@@ -30,7 +30,7 @@
   },
   "categories": [
     {
-      "name": "Vinos",
+      "name": "VINOS ",
       "description": "Vinos para acompañar pizzas y compartir en la mesa.",
       "order": 1,
       "id": "vinos",
@@ -38,14 +38,14 @@
     },
     {
       "active": true,
-      "name": "Pizzas Tradicionales",
+      "name": "PIZZAS TRADICIONALES ",
       "description": "Nuestras pizzas clásicas.",
       "order": 2,
       "id": "pizza"
     },
     {
       "active": true,
-      "name": "Pizzas de la Casa",
+      "name": "PIZZA DE LA CASA ",
       "description": "Creaciones propias de VESTA.",
       "order": 3,
       "id": "pastas"
