@@ -58,14 +58,14 @@
       "id": "sushi"
     },
     {
-      "name": "Bebidas",
+      "name": "BEBIDAS",
       "description": "Gaseosas, agua y bebidas sin alcohol para acompañar tu pedido.",
       "order": 6,
       "id": "gaseosas-aguas-y-bebidas",
       "active": true
     },
     {
-      "name": "Cervezas",
+      "name": "CERVEZA",
       "description": "Cervezas para compartir y acompañar la comida.",
       "order": 7,
       "id": "cervezas",
