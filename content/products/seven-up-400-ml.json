@@ -1,0 +1,13 @@
+{
+  "name": "Seven Up 400 ml",
+  "description": "Gaseosa Seven Up sabor lima-limón, botella de 400 ml.",
+  "image": "/uploads/seven-up-400ml.png",
+  "active": true,
+  "featured": false,
+  "isExample": false,
+  "productDetails": {
+    "categoryId": "content/categories/bebidas-adicionales.json",
+    "priceCop": 5000,
+    "tipo": "drink_or_extra"
+  }
+}
