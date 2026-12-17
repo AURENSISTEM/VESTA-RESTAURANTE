@@ -6,8 +6,8 @@
   "featured": false,
   "isExample": false,
   "productDetails": {
-    "categoryId": "content/categories/bebidas-adicionales.json",
-    "priceCop": 8000,
-    "tipo": "drink_or_extra"
+    "tipo": "drink_or_extra",
+    "categoryId": "content/categories/cervezas.json",
+    "priceCop": 8000
   }
 }
