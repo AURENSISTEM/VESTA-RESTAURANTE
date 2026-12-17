@@ -7,7 +7,7 @@
   "isExample": false,
   "productDetails": {
     "tipo": "drink_or_extra",
-    "categoryId": "content/categories/bebidas-adicionales.json",
+    "categoryId": "content/categories/vinos.json",
     "priceCop": 38900
   }
 }
