@@ -50,7 +50,7 @@ content:
     path: content/categories
     format: json
     filename: '{name}.json'
-    operations: { create: false, rename: false, delete: false }
+    operations: { create: true, rename: false, delete: false }
     view:
       fields: [name, order]
     fields:
@@ -115,7 +115,12 @@ content:
           - name: drink_or_extra
             label: Bebida o adicional
             fields:
-              - { name: categoryId, label: Categoría, type: string, default: content/categories/bebidas-adicionales.json, hidden: true, required: true }
+              - name: categoryId
+                label: Categoría
+                type: reference
+                options:
+                  collection: menu_categories
+                required: true
               - { name: priceCop, label: Precio (COP), type: number, required: true }
 
 settings:
