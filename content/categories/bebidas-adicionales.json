@@ -1,6 +1,6 @@
 {
+  "active": true,
   "name": "Bebidas y adicionales",
   "description": "Bebidas y acompañamientos para completar tu pedido.",
-  "active": true,
-  "order": 4
+  "order": 1
 }
