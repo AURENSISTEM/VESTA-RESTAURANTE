@@ -77,7 +77,7 @@ function renderCategories() {
 }
 function renderProducts() {
   const products = store.products.filter(p => activeCategory === 'all' || p.categoryId === activeCategory);
-  const grid = $('#product-grid'); grid.innerHTML = products.map(product => {
+  const grid = $('#product-grid'); const drinksOnly = products.length > 0 && products.every(product => /bebidas|adicionales/i.test(store.categories.find(c => c.id === product.categoryId)?.name || '')); grid.classList.toggle('product-grid-drinks', drinksOnly); grid.innerHTML = products.map(product => {
     const category = store.categories.find(c => c.id === product.categoryId);
     const image = safeImage(product.image);
     const dishClass = image.endsWith('/uploads/menu-muestra-optimized.jpg') ? `dish-${esc(product.categoryId)}` : '';
