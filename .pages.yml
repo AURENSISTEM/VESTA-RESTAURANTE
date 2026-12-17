@@ -82,24 +82,41 @@ content:
     filename: '{name}.json'
     operations: { delete: false }
     view:
-      fields: [name, categoryId, price30Cop, price40Cop, active]
+      fields: [name, active, isExample]
     fields:
       - { name: name, label: Nombre del producto, type: string, required: true }
-      - name: categoryId
-        label: Categoría
-        type: reference
-        options:
-          collection: menu_categories
       - { name: description, label: Descripción, type: text }
-      - { name: priceCop, label: Precio base (otros productos), type: number }
-      - { name: price30Cop, label: Pizza 30 cm (COP), type: number }
-      - { name: price40Cop, label: Pizza 40 cm (COP), type: number }
-      - { name: pizzaIngredients, label: Ingredientes de pizza (separados por comas), type: text }
       - { name: image, label: Fotografía, type: image }
       - { name: active, label: Disponible para pedir, type: boolean }
       - { name: featured, label: Destacado, type: boolean }
       - { name: isExample, label: Precio e imagen de referencia (confirmar por WhatsApp), type: boolean }
       - { name: order, label: Orden, type: number }
+      - name: productDetails
+        label: Tipo y datos del producto
+        type: block
+        blockKey: tipo
+        required: true
+        blocks:
+          - name: pizza
+            label: Pizza
+            fields:
+              - name: categoryId
+                label: Categoría de pizza
+                type: select
+                required: true
+                options:
+                  values:
+                    - { value: content/categories/pizza.json, label: Pizzas tradicionales }
+                    - { value: content/categories/pastas.json, label: Pizzas de la casa }
+                    - { value: content/categories/sushi.json, label: Pizza semanal }
+              - { name: price30Cop, label: Pizza 30 cm (COP), type: number, required: true }
+              - { name: price40Cop, label: Pizza 40 cm (COP), type: number, required: true }
+              - { name: pizzaIngredients, label: Ingredientes (separados por comas), type: text, required: true }
+          - name: drink_or_extra
+            label: Bebida o adicional
+            fields:
+              - { name: categoryId, label: Categoría, type: string, default: content/categories/bebidas-adicionales.json, hidden: true, required: true }
+              - { name: priceCop, label: Precio (COP), type: number, required: true }
 
 settings:
   content:
