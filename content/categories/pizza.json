@@ -1,6 +1,6 @@
 {
+  "active": true,
   "name": "Pizzas tradicionales",
   "description": "Nuestras pizzas clásicas.",
-  "active": true,
-  "order": 1
+  "order": 2
 }
