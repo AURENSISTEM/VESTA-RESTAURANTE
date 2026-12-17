@@ -90,6 +90,19 @@
       "pizzaIngredients": "Queso, salsa de tomate, albahaca",
       "productType": "pizza",
       "priceCop": 29900
+    },
+    {
+      "name": "Maison 1982",
+      "description": "Vino tinto francés de cuerpo medio, con notas frutales y sabor equilibrado. Ideal para acompañar pizzas, carnes y quesos. 🍷",
+      "image": "/uploads/301F8959-2440-4807-8E7A-F6903A897A90.png",
+      "active": true,
+      "featured": true,
+      "isExample": false,
+      "id": "maison-1982",
+      "order": 999,
+      "categoryId": "bebidas-adicionales",
+      "priceCop": 38.9,
+      "productType": "drink_or_extra"
     }
   ],
   "deliveryAreas": [
