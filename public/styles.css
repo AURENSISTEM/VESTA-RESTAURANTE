@@ -244,3 +244,6 @@ body{background:var(--white);color:#252B26}
 /* Anuncios: conserva el afiche completo en escritorio y móvil */
 .promo-image{display:block;width:100%;height:min(38vh,320px);height:min(38dvh,320px);max-height:none;object-fit:contain;object-position:center;background:#eee7d9}
 @media(max-width:520px){.promo-image{height:min(34vh,250px);height:min(34dvh,250px)}}
+
+/* Asegura que las imágenes de bebida queden contenidas en el marco */
+#product-grid .product-card-drink .product-image img{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:100%;max-height:100%;margin:auto;object-fit:contain;padding:10px}
