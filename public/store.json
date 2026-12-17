@@ -92,6 +92,19 @@
       "priceCop": 29900
     },
     {
+      "name": "Compadre gran Malbec ",
+      "description": "🍷Gran Malbec \nVino tinto argentino de Mendoza, elaborado con uvas Malbec. De intenso color rubí, aromas a moras y frutos negros, textura agradable y sabor suave. Ideal para acompañar pizzas de carnes, quesos y sabores intensos.",
+      "image": "/uploads/AE20D606-8687-4296-83F8-007A53E0E5D7.png",
+      "active": true,
+      "featured": true,
+      "isExample": false,
+      "order": 38.9,
+      "id": "compadre-gran-malbec",
+      "categoryId": "bebidas-adicionales",
+      "priceCop": 38.9,
+      "productType": "drink_or_extra"
+    },
+    {
       "name": "Maison 1982",
       "description": "Vino tinto francés de cuerpo medio, con notas frutales y sabor equilibrado. Ideal para acompañar pizzas, carnes y quesos. 🍷",
       "image": "/uploads/301F8959-2440-4807-8E7A-F6903A897A90.png",
