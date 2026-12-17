@@ -1,0 +1,13 @@
+{
+  "name": "Maison 1982",
+  "description": "Vino tinto francés de cuerpo medio, con notas frutales y sabor equilibrado. Ideal para acompañar pizzas, carnes y quesos. 🍷",
+  "image": "/uploads/301F8959-2440-4807-8E7A-F6903A897A90.png",
+  "active": true,
+  "featured": true,
+  "isExample": false,
+  "productDetails": {
+    "categoryId": "content/categories/bebidas-adicionales.json",
+    "priceCop": 38.9,
+    "tipo": "drink_or_extra"
+  }
+}
