@@ -31,7 +31,7 @@
   "categories": [
     {
       "active": true,
-      "name": "PIZZAS TRADICIONALES ",
+      "name": "Pizzas Tradicionales",
       "description": "Nuestras pizzas clásicas.",
       "order": 2,
       "id": "pizza"
