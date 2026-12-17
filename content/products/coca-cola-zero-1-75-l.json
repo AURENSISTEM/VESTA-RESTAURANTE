@@ -1,0 +1,13 @@
+{
+  "name": "Coca-Cola Zero 1.75 L",
+  "description": "Gaseosa Coca-Cola sin azúcar, presentación familiar de 1.75 L.",
+  "image": "/uploads/coca-cola-zero-175l.png",
+  "active": true,
+  "featured": false,
+  "isExample": false,
+  "productDetails": {
+    "categoryId": "content/categories/bebidas-adicionales.json",
+    "priceCop": 10500,
+    "tipo": "drink_or_extra"
+  }
+}
