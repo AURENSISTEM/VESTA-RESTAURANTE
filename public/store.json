@@ -118,6 +118,19 @@
       "productType": "drink_or_extra"
     },
     {
+      "name": "Águila Original 269 ml",
+      "description": "Cerveza Águila Original, lata de 269 ml.",
+      "image": "/uploads/aguila-original-269ml.png",
+      "active": true,
+      "featured": false,
+      "isExample": false,
+      "id": "aguila-original-269-ml",
+      "order": 999,
+      "categoryId": "bebidas-adicionales",
+      "priceCop": 5500,
+      "productType": "drink_or_extra"
+    },
+    {
       "name": "Coca-Cola Original 1.75 L",
       "description": "Gaseosa sabor original, presentación familiar de 1.75 L.",
       "image": "/uploads/coca-cola-original-175l.png",
@@ -167,6 +180,19 @@
       "order": 999,
       "categoryId": "bebidas-adicionales",
       "priceCop": 10500,
+      "productType": "drink_or_extra"
+    },
+    {
+      "name": "Corona Extra 330 ml",
+      "description": "Cerveza Corona Extra, botella de 330 ml.",
+      "image": "/uploads/corona-extra-330ml.png",
+      "active": true,
+      "featured": false,
+      "isExample": false,
+      "id": "corona-extra-330-ml",
+      "order": 999,
+      "categoryId": "bebidas-adicionales",
+      "priceCop": 8000,
       "productType": "drink_or_extra"
     },
     {
