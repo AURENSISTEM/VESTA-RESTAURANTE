@@ -105,6 +105,19 @@
       "productType": "drink_or_extra"
     },
     {
+      "name": "Los Ríos Rose ",
+      "description": "🌸 Los Ríos Rosé\n\nVino rosado argentino elaborado con uvas Malbec y Syrah. De color rosa pálido, delicados aromas frutales y un sabor fresco, sutil y refrescante. Ideal para acompañar pizzas de pollo, vegetales y platos ligeros.",
+      "image": "/uploads/45B0A005-0A14-42E7-94E6-33C34E9E2B09.png",
+      "active": true,
+      "featured": false,
+      "isExample": false,
+      "id": "los-rios-rose",
+      "order": 999,
+      "categoryId": "bebidas-adicionales",
+      "priceCop": 31900,
+      "productType": "drink_or_extra"
+    },
+    {
       "name": "Maison 1982",
       "description": "🍷 Maison 1982\nVino tinto francés, elaborado con un ensamble de Merlot y Cabernet Sauvignon. De cuerpo medio, con agradables notas frutales, sabor suave y equilibrado. Ideal para acompañar pizzas de carnes, pepperoni y quesos.",
       "image": "/uploads/301F8959-2440-4807-8E7A-F6903A897A90.png",
