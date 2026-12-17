@@ -7,8 +7,8 @@
   "isExample": false,
   "order": 38.9,
   "productDetails": {
+    "tipo": "drink_or_extra",
     "categoryId": "content/categories/bebidas-adicionales.json",
-    "priceCop": 38.9,
-    "tipo": "drink_or_extra"
+    "priceCop": 38900
   }
 }
