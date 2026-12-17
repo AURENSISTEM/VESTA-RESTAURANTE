@@ -223,7 +223,7 @@ body{background:var(--white);color:#252B26}
   .promo-action{width:100%;min-width:0;margin-top:16px}
   .promo-close{right:9px;top:9px;width:42px;height:42px}
   .cart-drawer{padding:24px 20px max(18px,env(safe-area-inset-bottom))}
-  .cart-line{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .cart-line{grid-template-columns:58px minmax(0,1fr);gap:8px}.cart-line-main{min-width:0}.cart-line h3{overflow-wrap:anywhere}
   .quantity-control{gap:8px}
 }
 @media(max-height:560px){
