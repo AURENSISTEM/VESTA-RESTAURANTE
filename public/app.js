@@ -81,14 +81,19 @@ function renderCategories() {
 }
 function renderProducts() {
   const products = store.products.filter(p => activeCategory === 'all' || p.categoryId === activeCategory);
-  const grid = $('#product-grid'); const drinksOnly = products.length > 0 && products.every(product => /bebidas|adicionales/i.test(store.categories.find(c => c.id === product.categoryId)?.name || '')); grid.classList.toggle('product-grid-drinks', drinksOnly); grid.innerHTML = products.map(product => {
+  const grid = $('#product-grid'); const drinksOnly = products.length > 0 && products.every(product => /vinos|gaseosas|aguas|cervezas|bebidas|adicionales/i.test(store.categories.find(c => c.id === product.categoryId)?.name || '')); grid.classList.toggle('product-grid-drinks', drinksOnly); grid.innerHTML = products.map(product => {
     const category = store.categories.find(c => c.id === product.categoryId);
     const image = safeImage(product.image);
     const dishClass = image.endsWith('/uploads/menu-muestra-optimized.jpg') ? `dish-${esc(product.categoryId)}` : '';
-    return `<article class="product-card${/bebidas|adicionales/i.test(category?.name||'')?' product-card-drink':''}"><div class="product-image">${product.isExample ? '<span class="sample-badge">PRECIO DE REFERENCIA</span>' : ''}${image ? `<img class="${dishClass}" loading="lazy" decoding="async" src="${esc(image)}" alt="${esc(product.name)}">` : `<span aria-hidden="true">V.</span>`}</div><div class="product-info"><span class="product-category">${esc(category?.name || 'VESTA')}</span><h3>${esc(product.name)}</h3><p>${esc(product.description || 'Una creación para disfrutar en VESTA.')}</p><div class="product-bottom"><span class="product-price">${product.isExample ? 'Desde · ' : ''}${money(product.priceCop)}</span><button class="add-button" data-add="${esc(product.id)}" aria-label="Agregar ${esc(product.name)} al pedido">+</button></div></div></article>`;
+    return `<article class="product-card${/vinos|gaseosas|aguas|cervezas|bebidas|adicionales/i.test(category?.name||'')?' product-card-drink':''}"><div class="product-image">${product.isExample ? '<span class="sample-badge">PRECIO DE REFERENCIA</span>' : ''}${image ? `<img class="${dishClass}" loading="lazy" decoding="async" src="${esc(image)}" alt="${esc(product.name)}">` : `<span aria-hidden="true">V.</span>`}</div><div class="product-info"><span class="product-category">${esc(category?.name || 'VESTA')}</span><h3>${esc(product.name)}</h3><p>${esc(product.description || 'Una creación para disfrutar en VESTA.')}</p><div class="product-bottom"><span class="product-price">${product.isExample ? 'Desde · ' : ''}${money(product.priceCop)}</span><button class="add-button" data-add="${esc(product.id)}" aria-label="Agregar ${esc(product.name)} al pedido">+</button></div></div></article>`;
   }).join('');
   $('#menu-note').hidden = !products.some(product => product.isExample);
-  $('#empty-menu').hidden = products.length !== 0;
+  const emptyMenu = $('#empty-menu');
+  emptyMenu.hidden = products.length !== 0;
+  const selectedCategory = store.categories.find(category => category.id === activeCategory);
+  const emptyHeading = $('h3', emptyMenu), emptyBody = $('p', emptyMenu);
+  if (emptyHeading) emptyHeading.textContent = selectedCategory ? `${selectedCategory.name} próximamente` : 'Estamos preparando el menú';
+  if (emptyBody) emptyBody.textContent = selectedCategory ? 'Pronto agregaremos productos en esta categoría. Escríbenos para consultar disponibilidad.' : 'Muy pronto podrás descubrir aquí nuestras preparaciones. Escríbenos para consultar disponibilidad.';
   $$('[data-add]', grid).forEach(button => button.addEventListener('click', () => addToCart(button.dataset.add)));
 }
 let editingProduct = null;
