@@ -50,8 +50,20 @@ function setupStorefront() {
   const wa = whatsappHref(); for (const el of [$('#contact-whatsapp'), $('#menu-whatsapp')]) { if (wa) { el.href = el === $('#contact-whatsapp') ? `${wa}?text=${encodeURIComponent('Hola VESTA, quiero consultar sobre sus domicilios.')}` : `${wa}?text=${encodeURIComponent('Hola VESTA, quiero conocer el menú.')}`; el.target = '_blank'; el.rel = 'noreferrer'; } else { el.href = '#contacto'; if (el === $('#contact-whatsapp')) el.textContent = 'WhatsApp próximamente'; } }
   const instagram = store.settings?.instagram || ''; $('#instagram-link').href = instagram ? (instagram.startsWith('http') ? instagram : `https://instagram.com/${instagram.replace(/^@/, '')}`) : '#';
   $('#instagram-link').textContent = instagram ? 'Instagram ↗' : 'Próximamente';
-  renderCategories(); renderProducts(); renderCart();
+  renderCategories(); renderProducts(); renderCart(); setupPopupAnnouncement();
 }
+function setupPopupAnnouncement() {
+  const settings=store.settings||{};
+  const modal=$('#promo-modal'), image=$('#promo-image');
+  const imageUrl=safeImage(settings.announcementPopupImage);
+  if(!settings.announcementPopupEnabled||(!settings.announcementPopupTitle&&!settings.announcementPopupBody&&!imageUrl)) return;
+  $('#promo-title').textContent=settings.announcementPopupTitle||'Una novedad de VESTA';
+  $('#promo-body').textContent=settings.announcementPopupBody||'';
+  if(imageUrl){image.src=imageUrl;image.alt=settings.announcementPopupTitle||'Anuncio de VESTA';image.hidden=false;}
+  let dismissed=false;try{dismissed=sessionStorage.getItem('vesta-promo-dismissed')==='1';}catch{}
+  if(!dismissed) window.setTimeout(()=>{if(!modal.open)modal.showModal();},1100);
+}
+$('#promo-close').addEventListener('click',()=>{try{sessionStorage.setItem('vesta-promo-dismissed','1');}catch{}$('#promo-modal').close();});
 function renderCategories() {
   const root = $('#category-list');
   root.innerHTML = `<button class="category-pill ${activeCategory === 'all' ? 'active' : ''}" data-category="all">Todo</button>` + store.categories.map(c => `<button class="category-pill ${activeCategory === c.id ? 'active' : ''}" data-category="${esc(c.id)}">${esc(c.name)}</button>`).join('');

@@ -15,6 +15,10 @@ content:
       - { name: deliveryFeeNote, label: Nota sobre el domicilio, type: text }
       - { name: minimumOrderCop, label: Pedido mínimo (COP; vacío para desactivarlo), type: number }
       - { name: announcement, label: Aviso superior, type: string }
+      - { name: announcementPopupEnabled, label: Mostrar aviso emergente, type: boolean }
+      - { name: announcementPopupTitle, label: Título del aviso emergente, type: string }
+      - { name: announcementPopupBody, label: Mensaje del aviso emergente, type: text }
+      - { name: announcementPopupImage, label: Imagen del aviso emergente, type: image }
       - { name: currency, label: Moneda (ISO), type: string }
 
   - name: site_pages
