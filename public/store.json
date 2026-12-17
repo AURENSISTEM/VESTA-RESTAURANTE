@@ -23,11 +23,11 @@
   },
   "categories": [
     {
-      "name": "Pizzas tradicionales",
-      "description": "Nuestras pizzas clásicas.",
       "active": true,
+      "name": "Bebidas y adicionales",
+      "description": "Bebidas y acompañamientos para completar tu pedido.",
       "order": 1,
-      "id": "pizza"
+      "id": "bebidas-adicionales"
     },
     {
       "name": "Pizzas de la casa",
@@ -37,18 +37,18 @@
       "id": "pastas"
     },
     {
+      "active": true,
+      "name": "Pizzas tradicionales",
+      "description": "Nuestras pizzas clásicas.",
+      "order": 2,
+      "id": "pizza"
+    },
+    {
       "name": "Pizza semanal",
       "description": "Una receta especial que cambia cada semana.",
       "active": true,
       "order": 3,
       "id": "sushi"
-    },
-    {
-      "name": "Bebidas y adicionales",
-      "description": "Bebidas y acompañamientos para completar tu pedido.",
-      "active": true,
-      "order": 4,
-      "id": "bebidas-adicionales"
     }
   ],
   "products": [
