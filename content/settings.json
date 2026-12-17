@@ -18,9 +18,9 @@
   "deliveryFeeNote": "La tarifa se calcula según la zona de entrega seleccionada.",
   "minimumOrderCop": 35000,
   "announcement": "VESTA A TU MESA • DOMICILIOS MESA DE LOS SANTOS ",
-  "currency": "COP",
-  "announcementPopupEnabled": false,
-  "announcementPopupTitle": "",
-  "announcementPopupBody": "",
-  "announcementPopupImage": ""
+  "announcementPopupEnabled": true,
+  "announcementPopupTitle": "Conoce nuestros vinos ",
+  "announcementPopupBody": "Tenemos variedad de vinos para acompañar tus mejores momentos ",
+  "announcementPopupImage": "/uploads/301F8959-2440-4807-8E7A-F6903A897A90.png",
+  "currency": "COP"
 }
