@@ -25,7 +25,7 @@
     "announcementPopupImage": "/uploads/vesta_maison_1982_1200x800.webp",
     "announcementPopupButtonEnabled": true,
     "announcementPopupButtonText": "Ver categoría",
-    "announcementPopupButtonCategory": "content/categories/bebidas-adicionales.json",
+    "announcementPopupButtonCategory": "content/categories/vinos.json",
     "currency": "COP"
   },
   "categories": [
