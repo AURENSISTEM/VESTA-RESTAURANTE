@@ -1,6 +1,6 @@
 {
   "active": true,
-  "name": "BEBIDAS Y ADICIONALES ",
-  "description": "Bebidas y acompañamientos para completar tu pedido.",
-  "order": 1
+  "name": "Adicionales",
+  "description": "Acompañamientos y productos adicionales para complementar tu pedido.",
+  "order": 8
 }
