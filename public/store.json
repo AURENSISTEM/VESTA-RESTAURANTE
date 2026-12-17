@@ -61,33 +61,35 @@
   "products": [
     {
       "name": "Pizza de la casa · Muestra",
-      "categoryId": "pastas",
       "description": "Pizza ilustrativa. Imagen y precio de referencia; confirma los valores por WhatsApp.",
-      "priceCop": 26900,
+      "image": "/uploads/menu-muestra-optimized.jpg",
+      "active": true,
+      "featured": false,
+      "isExample": true,
+      "order": 1,
+      "id": "pasta-muestra",
+      "categoryId": "pastas",
       "price30Cop": 26900,
       "price40Cop": 36900,
       "pizzaIngredients": "Pollo, champiñones, queso, salsa, parmesano, albahaca",
-      "image": "/uploads/menu-muestra-optimized.jpg",
-      "active": true,
-      "featured": false,
-      "isExample": true,
-      "order": 1,
-      "id": "pasta-muestra"
+      "productType": "pizza",
+      "priceCop": 26900
     },
     {
       "name": "Pizza tradicional · Muestra",
-      "categoryId": "pizza",
       "description": "Pizza ilustrativa. Imagen y precio de referencia; confirma los valores por WhatsApp.",
-      "priceCop": 29900,
-      "price30Cop": 29900,
-      "price40Cop": 39900,
-      "pizzaIngredients": "Queso, salsa de tomate, albahaca",
       "image": "/uploads/menu-muestra-optimized.jpg",
       "active": true,
       "featured": false,
       "isExample": true,
       "order": 1,
-      "id": "pizza-muestra"
+      "id": "pizza-muestra",
+      "categoryId": "pizza",
+      "price30Cop": 29900,
+      "price40Cop": 39900,
+      "pizzaIngredients": "Queso, salsa de tomate, albahaca",
+      "productType": "pizza",
+      "priceCop": 29900
     }
   ],
   "deliveryAreas": [
