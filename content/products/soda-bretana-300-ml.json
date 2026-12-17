@@ -1,0 +1,13 @@
+{
+  "name": "Soda Bretaña 300 ml",
+  "description": "Soda Bretaña en botella de 300 ml.",
+  "image": "/uploads/soda-bretana-300ml.png",
+  "active": true,
+  "featured": false,
+  "isExample": false,
+  "productDetails": {
+    "categoryId": "content/categories/bebidas-adicionales.json",
+    "priceCop": 5000,
+    "tipo": "drink_or_extra"
+  }
+}
