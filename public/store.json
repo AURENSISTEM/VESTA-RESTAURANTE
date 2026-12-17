@@ -56,6 +56,13 @@
       "description": "Una receta especial que cambia cada semana.",
       "order": 4,
       "id": "sushi"
+    },
+    {
+      "name": "Vinos",
+      "description": "Vinos para acompañar pizzas y compartir en la mesa.",
+      "order": 5,
+      "id": "vinos",
+      "active": true
     }
   ],
   "products": [
