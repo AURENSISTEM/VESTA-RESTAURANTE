@@ -17,7 +17,21 @@ async function collection(name) {
     if (!data) continue;
     const id = path.basename(file, '.json');
     const entry = { ...data, id, active: data.active !== false, order: Number(data.order) || 999 };
-    if (name === 'products') entry.categoryId = path.basename(String(data.categoryId || ''), '.json');
+    if (name === 'products') {
+      const details = data.productDetails && typeof data.productDetails === 'object' ? data.productDetails : null;
+      if (details) {
+        const productType = String(details.tipo || details._block || '');
+        Object.assign(entry, details);
+        entry.productType = productType;
+        entry.categoryId = path.basename(String(details.categoryId || ''), '.json');
+        if (productType === 'pizza') entry.priceCop = Number(details.price30Cop) || 0;
+        delete entry.productDetails;
+        delete entry.tipo;
+        delete entry._block;
+      } else {
+        entry.categoryId = path.basename(String(data.categoryId || ''), '.json');
+      }
+    }
     rows.push(entry);
   }
   return rows;

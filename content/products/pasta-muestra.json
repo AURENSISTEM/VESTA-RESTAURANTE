@@ -1,14 +1,16 @@
 {
   "name": "Pizza de la casa · Muestra",
-  "categoryId": "content/categories/pastas.json",
   "description": "Pizza ilustrativa. Imagen y precio de referencia; confirma los valores por WhatsApp.",
-  "priceCop": 26900,
-  "price30Cop": 26900,
-  "price40Cop": 36900,
-  "pizzaIngredients": "Pollo, champiñones, queso, salsa, parmesano, albahaca",
   "image": "/uploads/menu-muestra-optimized.jpg",
   "active": true,
   "featured": false,
   "isExample": true,
-  "order": 1
+  "order": 1,
+  "productDetails": {
+    "tipo": "pizza",
+    "categoryId": "content/categories/pastas.json",
+    "price30Cop": 26900,
+    "price40Cop": 36900,
+    "pizzaIngredients": "Pollo, champiñones, queso, salsa, parmesano, albahaca"
+  }
 }

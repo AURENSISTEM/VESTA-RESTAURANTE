@@ -176,3 +176,59 @@ body{background:var(--white);color:#252B26}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,24,24,.86) 0%,rgba(9,24,24,.62) 38%,rgba(9,24,24,.08) 78%),linear-gradient(0deg,rgba(9,24,24,.24),transparent 50%);z-index:0;pointer-events:none}.hero:after{z-index:0}.hero-content{z-index:1}.announcement-modal{width:min(92vw,580px);max-width:580px;padding:0;border:1px solid rgba(201,166,107,.55);border-radius:18px;overflow:hidden;background:#f2e8d5;color:#26382d;box-shadow:0 24px 80px rgba(0,0,0,.35)}.announcement-modal::backdrop{background:rgba(8,20,17,.68);backdrop-filter:blur(4px)}.promo-image{display:block;width:100%;max-height:340px;object-fit:cover}.promo-image[hidden]{display:none}.promo-copy{padding:30px 34px 34px}.promo-copy .eyebrow{color:#806537}.promo-copy h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.7rem,5vw,2.35rem);margin:10px 42px 12px 0}.promo-copy p{line-height:1.65;margin:0;color:#47564a;white-space:pre-line}.promo-close{position:absolute;right:13px;top:13px;z-index:2;width:40px;height:40px;border:1px solid rgba(201,166,107,.75);border-radius:50%;background:rgba(16,29,44,.88);color:#f2e8d5;font-size:26px;line-height:1;cursor:pointer}.promo-image:not([hidden])+.promo-copy{padding-top:25px}@media(max-width:520px){.promo-copy{padding:24px 22px 26px}.promo-image{max-height:250px}}
 
 .promo-action{margin-top:20px;min-width:180px}.promo-action[hidden]{display:none}
+
+/* VESTA · carrito y avisos adaptables */
+.announcement-modal{
+  width:min(92vw,600px);
+  max-width:600px;
+  max-height:calc(100vh - 32px);
+  max-height:calc(100dvh - 32px);
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+}
+.promo-image{max-height:min(34vh,280px);max-height:min(34dvh,280px);object-fit:cover}
+.promo-copy{padding:clamp(20px,4vw,30px) clamp(20px,5vw,36px) clamp(22px,4vw,34px)}
+.promo-copy h2{line-height:1.12;overflow-wrap:anywhere}
+.promo-copy p{overflow-wrap:anywhere}
+.promo-action{min-height:48px;border-radius:7px}
+.promo-close{width:44px;height:44px;display:grid;place-items:center;box-shadow:0 3px 14px rgba(0,0,0,.24)}
+.cart-drawer{box-shadow:-18px 0 56px rgba(12,24,20,.22)}
+.drawer-head{gap:16px;align-items:flex-start}
+.drawer-brand{min-width:0}
+.drawer-brand img{display:block;width:min(160px,42vw);max-height:58px;object-fit:contain;object-position:left center;margin:0 0 10px}
+.drawer-head .icon-button,.icon-button{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--white);font-size:25px;transition:background .18s,border-color .18s,transform .18s}
+.drawer-head .icon-button:hover,.icon-button:hover{background:var(--ivory);border-color:var(--champagne);transform:rotate(3deg)}
+.quantity-control{gap:9px}
+.quantity-control button{width:36px;height:36px;min-width:36px;border-color:#d4ccbd;background:var(--white);transition:background .18s,border-color .18s,color .18s,transform .18s}
+.quantity-control button:hover:not(:disabled){background:var(--botanical-deep);border-color:var(--botanical-deep);color:var(--ivory);transform:translateY(-1px)}
+.quantity-control .remove-line{display:grid;place-items:center;margin-left:1px;color:#746d63;text-decoration:none}
+.quantity-control .remove-line svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.quantity-control .remove-line:hover{background:#f6e6df;border-color:#d6a18a;color:#9c452f}
+.cart-line{padding-block:20px}
+.cart-line-price{align-self:start;padding-top:3px}
+.cart-foot{padding-top:20px}
+.cart-foot .button-dark{min-height:52px;border-radius:8px;letter-spacing:.035em;box-shadow:0 7px 18px rgba(16,29,44,.12)}
+.add-button{width:42px;height:42px;box-shadow:0 4px 12px rgba(16,29,44,.12);transition:transform .18s,background .18s,box-shadow .18s}
+.add-button:hover{transform:translateY(-2px);box-shadow:0 7px 16px rgba(16,29,44,.18)}
+.category-pill{min-height:42px}
+.category-pill:focus-visible,.add-button:focus-visible,.quantity-control button:focus-visible,.cart-trigger:focus-visible,.icon-button:focus-visible,.promo-action:focus-visible,.promo-close:focus-visible{outline:3px solid var(--champagne);outline-offset:3px}
+@media(max-width:560px){
+  .announcement-modal{width:calc(100vw - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:14px}
+  .promo-image{max-height:30vh;max-height:30dvh}
+  .promo-copy,.promo-image:not([hidden])+.promo-copy{padding:clamp(15px,4.5vw,22px)}
+  .promo-copy h2{font-size:clamp(1.4rem,7vw,1.85rem);margin-right:38px}
+  .promo-copy p{font-size:14px}
+  .promo-action{width:100%;min-width:0;margin-top:16px}
+  .promo-close{right:9px;top:9px;width:42px;height:42px}
+  .cart-drawer{padding:24px 20px max(18px,env(safe-area-inset-bottom))}
+  .cart-line{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .quantity-control{gap:8px}
+}
+@media(max-height:560px){
+  .announcement-modal{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}
+  .promo-image{max-height:24vh;max-height:24dvh}
+  .promo-copy,.promo-image:not([hidden])+.promo-copy{padding-top:14px;padding-bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){.quantity-control button,.add-button,.icon-button{transition:none}}
