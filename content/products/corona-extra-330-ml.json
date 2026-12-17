@@ -1,0 +1,13 @@
+{
+  "name": "Corona Extra 330 ml",
+  "description": "Cerveza Corona Extra, botella de 330 ml.",
+  "image": "/uploads/corona-extra-330ml.png",
+  "active": true,
+  "featured": false,
+  "isExample": false,
+  "productDetails": {
+    "categoryId": "content/categories/bebidas-adicionales.json",
+    "priceCop": 8000,
+    "tipo": "drink_or_extra"
+  }
+}
