@@ -44,10 +44,10 @@
       "id": "pastas"
     },
     {
+      "active": true,
       "name": "Pizza semanal",
       "description": "Una receta especial que cambia cada semana.",
-      "active": true,
-      "order": 3,
+      "order": 4,
       "id": "sushi"
     }
   ],
