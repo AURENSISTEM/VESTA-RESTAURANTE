@@ -1,0 +1,13 @@
+{
+  "name": "Agua Cristal sin gas 600 ml",
+  "description": "Agua Cristal sin gas en botella de 600 ml.",
+  "image": "/uploads/agua-cristal-sin-gas-600ml.png",
+  "active": true,
+  "featured": false,
+  "isExample": false,
+  "productDetails": {
+    "categoryId": "content/categories/bebidas-adicionales.json",
+    "priceCop": 5000,
+    "tipo": "drink_or_extra"
+  }
+}
