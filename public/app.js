@@ -77,7 +77,7 @@ function renderCategories() {
   if (activeCategory !== 'all' && !store.categories.some(category => category.id === activeCategory)) activeCategory = 'all';
   const button = (id, label) => `<button type="button" class="category-pill ${activeCategory === id ? 'active' : ''}" data-category="${esc(id)}" aria-pressed="${activeCategory === id}">${esc(label)}</button>`;
   root.innerHTML = button('all', 'Todo') + store.categories.map(category => button(category.id, category.name)).join('');
-  $('.category-pill', root).forEach(control => control.addEventListener('click', () => { activeCategory = control.dataset.category; renderCategories(); renderProducts(); }));
+  $$('.category-pill', root).forEach(control => control.addEventListener('click', () => { activeCategory = control.dataset.category; renderCategories(); renderProducts(); }));
 }
 function renderProducts() {
   const products = store.products.filter(p => activeCategory === 'all' || p.categoryId === activeCategory);
