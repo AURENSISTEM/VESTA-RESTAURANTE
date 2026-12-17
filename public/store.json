@@ -30,18 +30,18 @@
       "id": "bebidas-adicionales"
     },
     {
-      "name": "Pizzas de la casa",
-      "description": "Creaciones propias de VESTA.",
-      "active": true,
-      "order": 2,
-      "id": "pastas"
-    },
-    {
       "active": true,
       "name": "Pizzas tradicionales",
       "description": "Nuestras pizzas clásicas.",
       "order": 2,
       "id": "pizza"
+    },
+    {
+      "active": true,
+      "name": "Pizzas de la casa",
+      "description": "Creaciones propias de VESTA.",
+      "order": 3,
+      "id": "pastas"
     },
     {
       "name": "Pizza semanal",
