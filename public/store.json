@@ -116,6 +116,19 @@
       "categoryId": "bebidas-adicionales",
       "priceCop": 38900,
       "productType": "drink_or_extra"
+    },
+    {
+      "name": "Quinta las cabras Sauvignon blanc",
+      "description": "🥂 Quinta Las Cabras Sauvignon Blanc\nVino blanco chileno, fresco y vibrante, con notas cítricas de pomelo, manzana verde y guayaba. Su agradable acidez ofrece un final refrescante. Ideal para acompañar pizzas de pollo, vegetales, pescados y sabores ligeros.",
+      "image": "/uploads/CE36B710-9811-439E-804D-55504B4C919C.png",
+      "active": true,
+      "featured": false,
+      "isExample": false,
+      "id": "quinta-las-cabras-sauvignon-blanc",
+      "order": 999,
+      "categoryId": "bebidas-adicionales",
+      "priceCop": 29500,
+      "productType": "drink_or_extra"
     }
   ],
   "deliveryAreas": [
