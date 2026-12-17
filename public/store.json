@@ -23,10 +23,10 @@
     "announcementPopupTitle": "Conoce nuestros vinos ",
     "announcementPopupBody": "Tenemos variedad de vinos para acompañar tus mejores momentos ",
     "announcementPopupImage": "/uploads/vesta_maison_1982_1200x800.webp",
-    "currency": "COP",
-    "announcementPopupButtonEnabled": false,
+    "announcementPopupButtonEnabled": true,
     "announcementPopupButtonText": "Ver categoría",
-    "announcementPopupButtonCategory": ""
+    "announcementPopupButtonCategory": "content/categories/bebidas-adicionales.json",
+    "currency": "COP"
   },
   "categories": [
     {
