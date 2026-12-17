@@ -105,6 +105,19 @@
       "productType": "drink_or_extra"
     },
     {
+      "name": "Coca-Cola Original 1.75 L",
+      "description": "Gaseosa sabor original, presentación familiar de 1.75 L.",
+      "image": "/uploads/coca-cola-original-175l.png",
+      "active": true,
+      "featured": false,
+      "isExample": false,
+      "id": "coca-cola-original-1-75-l",
+      "order": 999,
+      "categoryId": "bebidas-adicionales",
+      "priceCop": 10500,
+      "productType": "drink_or_extra"
+    },
+    {
       "name": "Los Ríos Rose ",
       "description": "Rosado delicado, fresco y de notas frutales. Excelente para pizzas de pollo, jamón, vegetales y quesos suaves.",
       "image": "/uploads/CDBCD7DC-F311-40B1-8283-D700D396ED4E.png",
