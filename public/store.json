@@ -106,7 +106,7 @@
     },
     {
       "name": "Maison 1982",
-      "description": "Vino tinto francés de cuerpo medio, con notas frutales y sabor equilibrado. Ideal para acompañar pizzas, carnes y quesos. 🍷",
+      "description": "🍷 Maison 1982\nVino tinto francés, elaborado con un ensamble de Merlot y Cabernet Sauvignon. De cuerpo medio, con agradables notas frutales, sabor suave y equilibrado. Ideal para acompañar pizzas de carnes, pepperoni y quesos.",
       "image": "/uploads/301F8959-2440-4807-8E7A-F6903A897A90.png",
       "active": true,
       "featured": true,
@@ -114,7 +114,7 @@
       "id": "maison-1982",
       "order": 999,
       "categoryId": "bebidas-adicionales",
-      "priceCop": 38.9,
+      "priceCop": 38900,
       "productType": "drink_or_extra"
     }
   ],
