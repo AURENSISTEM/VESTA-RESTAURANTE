@@ -1,6 +1,6 @@
 {
+  "active": true,
   "name": "Pizzas de la casa",
   "description": "Creaciones propias de VESTA.",
-  "active": true,
-  "order": 2
+  "order": 3
 }
