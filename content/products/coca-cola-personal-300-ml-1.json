@@ -2,7 +2,7 @@
   "name": "Coca-Cola personal 300 ml",
   "description": "Gaseosa Coca-Cola sabor original en botella personal de 300 ml.",
   "image": "/uploads/coca-cola-personal-300ml.png",
-  "active": true,
+  "active": false,
   "featured": false,
   "isExample": false,
   "productDetails": {
