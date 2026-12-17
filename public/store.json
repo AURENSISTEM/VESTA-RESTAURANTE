@@ -121,7 +121,7 @@
       "isExample": false,
       "order": 38.9,
       "id": "compadre-gran-malbec",
-      "categoryId": "bebidas-adicionales",
+      "categoryId": "vinos",
       "priceCop": 38900,
       "productType": "drink_or_extra"
     },
@@ -238,7 +238,7 @@
       "isExample": false,
       "id": "los-rios-rose",
       "order": 999,
-      "categoryId": "bebidas-adicionales",
+      "categoryId": "vinos",
       "priceCop": 31900,
       "productType": "drink_or_extra"
     },
@@ -251,7 +251,7 @@
       "isExample": false,
       "id": "maison-1982",
       "order": 999,
-      "categoryId": "bebidas-adicionales",
+      "categoryId": "vinos",
       "priceCop": 38900,
       "productType": "drink_or_extra"
     },
@@ -264,7 +264,7 @@
       "isExample": false,
       "id": "quinta-las-cabras-sauvignon-blanc",
       "order": 999,
-      "categoryId": "bebidas-adicionales",
+      "categoryId": "vinos",
       "priceCop": 29500,
       "productType": "drink_or_extra"
     },
