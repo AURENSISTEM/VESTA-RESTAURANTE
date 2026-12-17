@@ -45,7 +45,7 @@
     },
     {
       "active": true,
-      "name": "PIZZA SEMANAL ",
+      "name": "Pizza Semanal",
       "description": "Una receta especial que cambia cada semana.",
       "order": 4,
       "id": "sushi"
