@@ -1,0 +1,14 @@
+{
+  "name": "Compadre gran Malbec ",
+  "description": "🍷Gran Malbec \nVino tinto argentino de Mendoza, elaborado con uvas Malbec. De intenso color rubí, aromas a moras y frutos negros, textura agradable y sabor suave. Ideal para acompañar pizzas de carnes, quesos y sabores intensos.",
+  "image": "/uploads/AE20D606-8687-4296-83F8-007A53E0E5D7.png",
+  "active": true,
+  "featured": true,
+  "isExample": false,
+  "order": 38.9,
+  "productDetails": {
+    "categoryId": "content/categories/bebidas-adicionales.json",
+    "priceCop": 38.9,
+    "tipo": "drink_or_extra"
+  }
+}
