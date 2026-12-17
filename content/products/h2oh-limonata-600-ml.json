@@ -1,0 +1,13 @@
+{
+  "name": "H2OH Limonata 600 ml",
+  "description": "Bebida H2OH Limonata saborizada, presentación de 600 ml.",
+  "image": "/uploads/h2oh-limonata-600ml.png",
+  "active": true,
+  "featured": false,
+  "isExample": false,
+  "productDetails": {
+    "categoryId": "content/categories/bebidas-adicionales.json",
+    "priceCop": 5000,
+    "tipo": "drink_or_extra"
+  }
+}
