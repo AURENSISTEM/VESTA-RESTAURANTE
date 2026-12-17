@@ -19,6 +19,13 @@ content:
       - { name: announcementPopupTitle, label: Título del aviso emergente, type: string }
       - { name: announcementPopupBody, label: Mensaje del aviso emergente, type: text }
       - { name: announcementPopupImage, label: Imagen del aviso emergente, type: image }
+      - { name: announcementPopupButtonEnabled, label: Mostrar botón del aviso, type: boolean }
+      - { name: announcementPopupButtonText, label: Texto del botón, type: string }
+      - name: announcementPopupButtonCategory
+        label: Categoría que abrirá el botón
+        type: reference
+        options:
+          collection: menu_categories
       - { name: currency, label: Moneda (ISO), type: string }
 
   - name: site_pages

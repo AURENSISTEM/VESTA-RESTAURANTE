@@ -22,5 +22,8 @@
   "announcementPopupTitle": "Conoce nuestros vinos ",
   "announcementPopupBody": "Tenemos variedad de vinos para acompañar tus mejores momentos ",
   "announcementPopupImage": "/uploads/vesta_maison_1982_1200x800.webp",
-  "currency": "COP"
+  "currency": "COP",
+  "announcementPopupButtonEnabled": false,
+  "announcementPopupButtonText": "Ver categoría",
+  "announcementPopupButtonCategory": ""
 }

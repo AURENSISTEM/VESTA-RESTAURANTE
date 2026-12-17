@@ -60,10 +60,16 @@ function setupPopupAnnouncement() {
   $('#promo-title').textContent=settings.announcementPopupTitle||'Una novedad de VESTA';
   $('#promo-body').textContent=settings.announcementPopupBody||'';
   if(imageUrl){image.src=imageUrl;image.alt=settings.announcementPopupTitle||'Anuncio de VESTA';image.hidden=false;}
+  const action=$('#promo-action');
+  const categoryId=String(settings.announcementPopupButtonCategory||'').split('/').pop().replace('.json','');
+  const category=(store.categories||[]).find(item=>item.id===categoryId);
+  if(settings.announcementPopupButtonEnabled&&category){action.textContent=settings.announcementPopupButtonText||'Ver categoría';action.dataset.category=category.id;action.hidden=false;}
   let dismissed=false;try{dismissed=sessionStorage.getItem('vesta-promo-dismissed')==='1';}catch{}
   if(!dismissed) window.setTimeout(()=>{if(!modal.open)modal.showModal();},1100);
 }
-$('#promo-close').addEventListener('click',()=>{try{sessionStorage.setItem('vesta-promo-dismissed','1');}catch{}$('#promo-modal').close();});
+function dismissPromo(){try{sessionStorage.setItem('vesta-promo-dismissed','1');}catch{}$('#promo-modal').close();}
+$('#promo-close').addEventListener('click',dismissPromo);
+$('#promo-action').addEventListener('click',()=>{const target=$('#promo-action').dataset.category;if(!target||!store.categories.some(item=>item.id===target))return;dismissPromo();activeCategory=target;renderCategories();renderProducts();$('#menu').scrollIntoView({behavior:'smooth'});});
 function renderCategories() {
   const root = $('#category-list');
   root.innerHTML = `<button class="category-pill ${activeCategory === 'all' ? 'active' : ''}" data-category="all">Todo</button>` + store.categories.map(c => `<button class="category-pill ${activeCategory === c.id ? 'active' : ''}" data-category="${esc(c.id)}">${esc(c.name)}</button>`).join('');
