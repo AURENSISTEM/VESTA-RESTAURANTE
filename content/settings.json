@@ -18,7 +18,7 @@
   "deliveryFeeNote": "La tarifa se calcula según la zona de entrega seleccionada.",
   "minimumOrderCop": 35000,
   "announcement": "VESTA A TU MESA • DOMICILIOS MESA DE LOS SANTOS ",
-  "announcementPopupEnabled": false,
+  "announcementPopupEnabled": true,
   "announcementPopupTitle": "Conoce nuestros vinos ",
   "announcementPopupBody": "Tenemos variedad de vinos para acompañar tus mejores momentos ",
   "announcementPopupImage": "/uploads/vesta_maison_1982_1200x800.webp",
