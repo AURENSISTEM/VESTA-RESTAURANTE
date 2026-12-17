@@ -63,6 +63,20 @@
       "order": 5,
       "id": "vinos",
       "active": true
+    },
+    {
+      "name": "Gaseosas, aguas y bebidas",
+      "description": "Gaseosas, agua y bebidas sin alcohol para acompañar tu pedido.",
+      "order": 6,
+      "id": "gaseosas-aguas-y-bebidas",
+      "active": true
+    },
+    {
+      "name": "Cervezas",
+      "description": "Cervezas para compartir y acompañar la comida.",
+      "order": 7,
+      "id": "cervezas",
+      "active": true
     }
   ],
   "products": [
