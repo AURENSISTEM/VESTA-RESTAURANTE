@@ -1,0 +1,13 @@
+{
+  "name": "Águila Original 269 ml",
+  "description": "Cerveza Águila Original, lata de 269 ml.",
+  "image": "/uploads/aguila-original-269ml.png",
+  "active": true,
+  "featured": false,
+  "isExample": false,
+  "productDetails": {
+    "categoryId": "content/categories/bebidas-adicionales.json",
+    "priceCop": 5500,
+    "tipo": "drink_or_extra"
+  }
+}
